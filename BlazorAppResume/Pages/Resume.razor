@@ -1,0 +1,39 @@
+﻿@page "/resume"
+
+@using BlazorAppResume.Services
+@using BlazorDatasheet
+@using BlazorDatasheet.Core.Data
+@using BlazorDatasheet.Menu
+
+@inject WorkbookService WorkbookService
+@implements IDisposable
+
+<PageTitle>Резюме</PageTitle>
+
+<Datasheet Sheet="sheet" MenuOptions="customMenuOptions"/>
+
+@code {
+
+    private Sheet sheet;
+
+    private SheetMenuOptions customMenuOptions = 
+        new SheetMenuOptions
+        {
+            HeaderMenuEnabled = false
+        };
+
+    protected override void OnInitialized()
+    {
+        sheet = new Sheet(100, 30);
+ 
+        WorkbookService.ActiveSheet = sheet;
+    }
+
+    public void Dispose()
+    {
+        if (WorkbookService.ActiveSheet == sheet)
+        {
+            WorkbookService.ActiveSheet = null;
+        }
+    }
+}

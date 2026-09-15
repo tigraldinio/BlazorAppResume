@@ -1,0 +1,46 @@
+﻿@using BlazorAppResume.Services
+@inject WorkbookService WorkbookService
+@implements IDisposable
+
+<div class="row h-100 g-0 h-100 align-items-stretch">
+    <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
+        <div class="d-flex align-items-center gap-1">
+            <small class="text-muted">[Иконки шрифтов]</small>
+        </div>
+        <div class="text-center text-secondary small style-labe">
+            Шрифт
+        </div>
+    </div>
+    <div class="p-0" style="width: 1px;">
+        <div class="vr h-100 m-0"></div>
+    </div>
+    <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
+        <div class="d-flex align-items-center gap-1">
+            <small class="text-muted">[Иконки выравнивания]</small>
+        </div>
+        <div class="text-center text-secondary small style-labe">
+            Выравнивание
+        </div>
+    </div>
+    <div class="p-0" style="width: 1px;">
+        <div class="vr h-100 m-0"></div>
+    </div>
+</div>
+
+@code {
+
+    protected override void OnInitialized()
+    {
+        WorkbookService.OnActiveSheetChanged += HandleActiveSheetChanged;
+        HandleActiveSheetChanged();
+    }
+
+    private void HandleActiveSheetChanged()
+    {
+        StateHasChanged();
+    }
+    public void Dispose()
+    {
+        WorkbookService.OnActiveSheetChanged -= HandleActiveSheetChanged;
+    }
+}

@@ -1,0 +1,18 @@
+﻿@using BlazorAppResume.Layout.Components
+@inherits LayoutComponentBase
+
+<div class="d-flex flex-column vh-100 overflow-hidden">
+    <div class="text-bg-success flex-shrink-0">
+        <TitleBar/>
+        <MenuTabs/>
+        <FormulaBar/>
+    </div>
+
+    <main class="flex-grow-1 overflow-auto">
+        @Body
+    </main>
+
+    <div class="text-bg-success flex-shrink-0">
+        <PageList/>
+    </div>
+</div>

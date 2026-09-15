@@ -1,0 +1,15 @@
+﻿@using BlazorAppResume.Layout.Components
+<nav class="px-2">
+    <div class="nav nav-tabs border-bottom-0" role="tablist">
+        <button class="nav-link p-1 active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Главная</button>
+        <button class="nav-link p-1 link-light" id="nav-disabled-tab" data-bs-toggle="tab" data-bs-target="#nav-disabled" type="button" role="tab" aria-controls="nav-disabled" aria-selected="false" disabled>Данные</button>
+        <button class="nav-link p-1 link-light" id="nav-about-tab" data-bs-toggle="tab" data-bs-target="#nav-about" type="button" role="tab" aria-controls="nav-about" aria-selected="false">Справка</button>
+    </div>
+</nav>
+<div class="tab-content bg-white text-dark" style="height:80px;">
+    <div class="tab-pane fade show active h-100" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab" tabindex="0">
+        <MenuHome/>
+    </div>
+    <div class="tab-pane fade" id="nav-disabled" role="tabpanel" aria-labelledby="nav-disabled-tab" tabindex="0">2</div>
+    <div class="tab-pane fade" id="nav-about" role="tabpanel" aria-labelledby="nav-profile-tab" tabindex="0">3</div>
+</div>

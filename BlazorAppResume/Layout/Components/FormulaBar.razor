@@ -1,0 +1,172 @@
+﻿@using BlazorAppResume.Services
+@using BlazorDatasheet.Core.Data
+@using BlazorDatasheet.Core.Events
+@using BlazorDatasheet.Core.Events.Selection
+@using BlazorDatasheet.Core.Interfaces
+@inject WorkbookService WorkbookService
+@implements IDisposable
+
+<div class="hstack gap-3 px-2 py-1">
+    <div style="width: 80px;">
+        <input class="form-control form-control-sm" type="text" value="@SelectedRangeValue" readonly>
+    </div>
+    <div class="vr"></div>
+
+    <div class="input-group">
+        <span class="input-group-text fst-italic">fx</span>
+        <textarea class="form-control form-control-sm"
+                  name="formula"
+                  rows="1"
+                  @bind-value:get="@_currentValue"
+                  @bind-value:set="InputValueChanged"
+                  @bind-value:event="oninput"
+                  @onfocus="OnFocusTextBox"
+                  @onkeydown="HandleKeyDown">
+        </textarea>
+    </div>
+</div>
+@code {
+    private Sheet? currentSheet;
+    private string _currentValue = string.Empty;
+    private string? SelectedRangeValue { get; set; }
+
+    protected override void OnInitialized()
+    {
+        WorkbookService.OnActiveSheetChanged += HandleActiveSheetChanged;
+        HandleActiveSheetChanged();
+    }
+
+    private void HandleActiveSheetChanged()
+    {
+        UnsubscribeFromSheet();
+        currentSheet = WorkbookService.ActiveSheet;
+
+        if (currentSheet != null)
+        {
+            // Подписываемся на изменение позиции активной ячейки и на изменение значения в редакторе ячейки
+            currentSheet.Selection.ActiveCellPositionChanged += ActiveCellPositionChanged;
+            currentSheet.Editor.EditValueChanged += EditorOnEditValueChanged;
+            currentSheet.Selection.SelectionChanged += SelectionOnSelectionChanged;
+            UpdateBar();
+        }
+        else
+        {
+            SelectedRangeValue = null;
+            _currentValue = string.Empty;
+            StateHasChanged();
+        }
+    }
+
+    private void EditorOnEditValueChanged(object? sender, string? e)
+    {
+        _currentValue = e ?? string.Empty;
+        StateHasChanged();
+    }
+
+    private void ActiveCellPositionChanged(object? sender, ActiveCellPositionChangedEventArgs e)
+    {
+        UpdateBar();
+    }
+
+    private void SelectionOnSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        // При перетаскивании или смене выделения обновляем имя диапазона
+        SelectedRangeValue = GetRangeName();
+        StateHasChanged();
+    }
+
+    private void UpdateBar()
+    {
+        if (currentSheet == null) return;
+
+        var activePosition = currentSheet.Selection.ActiveCellPosition;
+        SelectedRangeValue = GetRangeName();
+
+        var cell = currentSheet.Cells.GetCell(activePosition.row, activePosition.col);
+        if (cell.Formula != null)
+            _currentValue = cell.Formula;
+        else
+            _currentValue = cell.Value?.ToString() ?? string.Empty;
+
+        StateHasChanged();
+    }
+
+    private void OnFocusTextBox()
+    {
+        if (currentSheet == null || currentSheet.Selection.IsEmpty())
+            return;
+
+        var row = currentSheet.Selection.ActiveCellPosition.row;
+        var col = currentSheet.Selection.ActiveCellPosition.col;
+
+        currentSheet.Editor.BeginEdit(row, col);
+    }
+
+    private void InputValueChanged(string val)
+    {
+        if (currentSheet == null) return;
+
+        _currentValue = val;
+
+        if (val != currentSheet.Editor.EditValue)
+        {
+            currentSheet.Editor.EditValue = val;
+            StateHasChanged();
+        }
+    }
+
+    private void HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" || e.Key == "Tab" || e.Key == "Escape")
+        {
+            if (e.Key == "Escape")
+                currentSheet?.Editor.CancelEdit();
+            else
+                currentSheet?.Editor.AcceptEdit();
+        }
+    }
+
+    private void UnsubscribeFromSheet()
+    {
+        if (currentSheet != null)
+        {
+            currentSheet.Selection.ActiveCellPositionChanged -= ActiveCellPositionChanged;
+            currentSheet.Selection.SelectionChanged -= SelectionOnSelectionChanged;
+            currentSheet.Editor.EditValueChanged -= EditorOnEditValueChanged;
+        }
+    }
+
+    private string GetRangeName()
+    {
+        if (currentSheet is null)
+        {
+            return string.Empty;
+        }
+
+        if (currentSheet.Selection.IsSelecting || !currentSheet.Selection.Regions.Any())
+        {
+            return string.Empty;
+        }
+
+        var sheetSelection = currentSheet.Selection.Regions;
+        if (sheetSelection.Count > 1)
+        {
+            return string.Empty;
+        }
+
+        var selectedRegion = sheetSelection[0];
+        var namedRegion = currentSheet.NamedRanges.GetRegionName(selectedRegion);
+        if (namedRegion != null)
+        {
+            return namedRegion;
+        }
+
+        return BlazorDatasheet.Formula.Core.RangeText.RegionToText(selectedRegion);
+    }
+
+    public void Dispose()
+    {
+        WorkbookService.OnActiveSheetChanged -= HandleActiveSheetChanged;
+        UnsubscribeFromSheet();
+    }
+}
