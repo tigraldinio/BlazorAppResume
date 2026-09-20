@@ -1,4 +1,6 @@
 ﻿using BlazorDatasheet.Core.Data;
+using BlazorDatasheet.Core.Events; // Верное пространство имен для событий
+using BlazorDatasheet.Core.Events.Visual;
 using BlazorDatasheet.Core.Formats;
 
 namespace BlazorAppResume.Services
@@ -23,15 +25,15 @@ namespace BlazorAppResume.Services
                         _activeSheet.Selection.SelectionChanged -= OnSelectionChangedInternal;
                         _activeSheet.Cells.FormatChanged -= OnFormatChangedInternal;
                     }
-                    
+
                     _activeSheet = value;
-                    
+
                     if (_activeSheet != null)
                     {
                         _activeSheet.Selection.SelectionChanged += OnSelectionChangedInternal;
                         _activeSheet.Cells.FormatChanged += OnFormatChangedInternal;
                     }
-                    
+
                     OnActiveSheetChanged?.Invoke();
                 }
             }
@@ -53,126 +55,65 @@ namespace BlazorAppResume.Services
             if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
                 return;
 
+            // Используем транзакционную группу команд, как в оригинальном Toolbar
+            _activeSheet.Commands.BeginCommandGroup();
             foreach (var range in _activeSheet.Selection.Ranges)
             {
                 range.Format = format;
             }
+            _activeSheet.Commands.EndCommandGroup();
         }
 
-        public void ApplyHorizontalAlign(string align)
+        public void ApplyHorizontalAlign(TextAlign align)
         {
-            if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
-                return;
-
-            foreach (var range in _activeSheet.Selection.Ranges)
-            {
-                range.Format = new CellFormat { HorizontalTextAlign = align };
-            }
+            ApplyFormat(new CellFormat { HorizontalTextAlign = align });
         }
 
-        public void ApplyVerticalAlign(string align)
+        public void ApplyVerticalAlign(TextAlign align)
         {
-            if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
-                return;
-
-            foreach (var range in _activeSheet.Selection.Ranges)
-            {
-                range.Format = new CellFormat { VerticalTextAlign = align };
-            }
+            ApplyFormat(new CellFormat { VerticalTextAlign = align });
         }
 
         public void ToggleBold()
         {
-            if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
-                return;
-
             var currentFormat = GetActiveFormat();
             var isBold = currentFormat.FontWeight == "bold";
-            
-            foreach (var range in _activeSheet.Selection.Ranges)
-            {
-                range.Format = new CellFormat { FontWeight = isBold ? "normal" : "bold" };
-            }
+            ApplyFormat(new CellFormat { FontWeight = isBold ? "normal" : "bold" });
         }
 
         public void ToggleItalic()
         {
-            if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
-                return;
-
             var currentFormat = GetActiveFormat();
             var isItalic = currentFormat.FontStyle == "italic";
-            
-            foreach (var range in _activeSheet.Selection.Ranges)
-            {
-                range.Format = new CellFormat { FontStyle = isItalic ? "normal" : "italic" };
-            }
+            ApplyFormat(new CellFormat { FontStyle = isItalic ? "normal" : "italic" });
         }
 
         public void ToggleUnderline()
         {
-            if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
-                return;
-
             var currentFormat = GetActiveFormat();
             var isUnderline = currentFormat.TextDecoration == "underline";
-            
-            foreach (var range in _activeSheet.Selection.Ranges)
-            {
-                range.Format = new CellFormat { TextDecoration = isUnderline ? "none" : "underline" };
-            }
+            ApplyFormat(new CellFormat { TextDecoration = isUnderline ? "none" : "underline" });
         }
 
-        public void SetFontFamily(string fontFamily)
+        public void SetTextColor(string? color)
         {
-            if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
-                return;
-
-            foreach (var range in _activeSheet.Selection.Ranges)
-            {
-                range.Format = new CellFormat { FontFamily = fontFamily };
-            }
+            if (string.IsNullOrWhiteSpace(color)) return;
+            ApplyFormat(new CellFormat { ForegroundColor = color });
         }
 
-        public void SetFontSize(double fontSize)
+        public void SetBackgroundColor(string? color)
         {
-            if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
-                return;
-
-            foreach (var range in _activeSheet.Selection.Ranges)
-            {
-                range.Format = new CellFormat { FontSize = fontSize };
-            }
+            if (string.IsNullOrWhiteSpace(color)) return;
+            ApplyFormat(new CellFormat { BackgroundColor = color });
         }
 
-        public void SetTextColor(string color)
-        {
-            if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
-                return;
-
-            foreach (var range in _activeSheet.Selection.Ranges)
-            {
-                range.Format = new CellFormat { ForegroundColor = color };
-            }
-        }
-
-        public void SetBackgroundColor(string color)
-        {
-            if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
-                return;
-
-            foreach (var range in _activeSheet.Selection.Ranges)
-            {
-                range.Format = new CellFormat { BackgroundColor = color };
-            }
-        }
-
-        private void OnSelectionChangedInternal(object? sender, BlazorDatasheet.Core.Events.Selection.SelectionChangedEventArgs e)
+        // Исправленные обработчики с корректными типами аргументов
+        private void OnSelectionChangedInternal(object? sender, SelectionChangedEventArgs e)
         {
             OnSelectionChanged?.Invoke();
         }
 
-        private void OnFormatChangedInternal(object? sender, BlazorDatasheet.Core.Events.FormatChangedEventArgs e)
+        private void OnFormatChangedInternal(object? sender, FormatChangedEventArgs e)
         {
             OnFormatChanged?.Invoke();
         }
