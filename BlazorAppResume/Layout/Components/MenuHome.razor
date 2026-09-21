@@ -1,46 +1,414 @@
 ﻿@using BlazorAppResume.Services
+@using BlazorDatasheet.Core.Formats
+@using BlazorDatasheet.Core.Data
 @inject WorkbookService WorkbookService
 @implements IDisposable
 
-<div class="row h-100 g-0 h-100 align-items-stretch">
-    <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
-        <div class="d-flex align-items-center gap-1">
-            <small class="text-muted">[Иконки шрифтов]</small>
-        </div>
-        <div class="text-center text-secondary small style-labe">
-            Шрифт
+<div class="d-flex flex-wrap align-items-center gap-2 px-2 py-1 h-100">
+    @* Font Family *@
+    <div class="btn-group" role="group">
+        <select class="form-select form-select-sm" style="width: 140px;" 
+                value="@currentFontFamily" 
+                @onchange="OnFontFamilyChanged"
+                disabled="@IsSelectionEmpty"
+                title="Шрифт">
+            <option value="Arial">Arial</option>
+            <option value="Calibri">Calibri</option>
+            <option value="Cambria">Cambria</option>
+            <option value="Candara">Candara</option>
+            <option value="Consolas">Consolas</option>
+            <option value="Corbel">Corbel</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Lucida Console">Lucida Console</option>
+            <option value="Segoe UI">Segoe UI</option>
+            <option value="Tahoma">Tahoma</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Trebuchet MS">Trebuchet MS</option>
+            <option value="Verdana">Verdana</option>
+        </select>
+    </div>
+
+    @* Font Size *@
+    <div class="btn-group" role="group">
+        <select class="form-select form-select-sm" style="width: 70px;" 
+                value="@currentFontSize" 
+                @onchange="OnFontSizeChanged"
+                disabled="@IsSelectionEmpty"
+                title="Размер шрифта">
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="14">14</option>
+            <option value="16">16</option>
+            <option value="18">18</option>
+            <option value="20">20</option>
+            <option value="22">22</option>
+            <option value="24">24</option>
+            <option value="26">26</option>
+            <option value="28">28</option>
+            <option value="36">36</option>
+            <option value="48">48</option>
+            <option value="72">72</option>
+        </select>
+    </div>
+
+    <div class="vr h-100 mx-1"></div>
+
+    @* Bold, Italic, Underline *@
+    <div class="btn-group" role="group">
+        <button type="button" class="btn btn-sm @(GetBoldClass())" 
+                disabled="@IsSelectionEmpty"
+                @onclick="ToggleBold" 
+                title="Жирный (Ctrl+B)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 5h6a3.5 3.5 0 0 1 0 7h-6z"/>
+                <path d="M13 12h1a3.5 3.5 0 0 1 0 7h-7v-7"/>
+            </svg>
+        </button>
+        <button type="button" class="btn btn-sm @(GetItalicClass())" 
+                disabled="@IsSelectionEmpty"
+                @onclick="ToggleItalic" 
+                title="Курсив (Ctrl+I)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="4" x2="10" y2="4"/>
+                <line x1="14" y1="20" x2="5" y2="20"/>
+                <line x1="15" y1="4" x2="9" y2="20"/>
+            </svg>
+        </button>
+        <button type="button" class="btn btn-sm @(GetUnderlineClass())" 
+                disabled="@IsSelectionEmpty"
+                @onclick="ToggleUnderline" 
+                title="Подчеркнутый (Ctrl+U)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 4v7a6 6 0 0 0 12 0V4"/>
+                <line x1="4" y1="20" x2="20" y2="20"/>
+            </svg>
+        </button>
+    </div>
+
+    <div class="vr h-100 mx-1"></div>
+
+    @* Text Color *@
+    <div class="btn-group" role="group">
+        <div class="dropdown">
+            <button type="button" class="btn btn-sm dropdown-toggle" 
+                    disabled="@IsSelectionEmpty"
+                    data-bs-toggle="dropdown" 
+                    title="Цвет текста">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 16L12 4l4 12"/>
+                    <path d="M9.5 12h5"/>
+                </svg>
+                <span class="ms-1" style="display:inline-block;width:12px;height:3px;background-color:@currentColor;"></span>
+            </button>
+            <ul class="dropdown-menu">
+                @foreach (var color in colors)
+                {
+                    <li>
+                        <a class="dropdown-item" href="#" @onclick:preventDefault @onclick="() => SetTextColor(color)">
+                            <span style="display:inline-block;width:16px;height:16px;background-color:@color;border:1px solid #ccc;margin-right:8px;"></span>
+                            @color
+                        </a>
+                    </li>
+                }
+            </ul>
         </div>
     </div>
-    <div class="p-0" style="width: 1px;">
-        <div class="vr h-100 m-0"></div>
-    </div>
-    <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
-        <div class="d-flex align-items-center gap-1">
-            <small class="text-muted">[Иконки выравнивания]</small>
+
+    @* Background Color *@
+    <div class="btn-group" role="group">
+        <div class="dropdown">
+            <button type="button" class="btn btn-sm dropdown-toggle" 
+                    disabled="@IsSelectionEmpty"
+                    data-bs-toggle="dropdown" 
+                    title="Цвет заливки">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 11.5L12.5 5 5 12.5a4.95 4.95 0 0 0 7 7l7-7z"/>
+                    <path d="M12 5L9.5 2.5"/>
+                </svg>
+                <span class="ms-1" style="display:inline-block;width:12px;height:12px;background-color:@(currentBgColor ?? "transparent");border:1px solid #ccc;"></span>
+            </button>
+            <ul class="dropdown-menu">
+                @foreach (var color in colors)
+                {
+                    <li>
+                        <a class="dropdown-item" href="#" @onclick:preventDefault @onclick="() => SetBackgroundColor(color)">
+                            <span style="display:inline-block;width:16px;height:16px;background-color:@color;border:1px solid #ccc;margin-right:8px;"></span>
+                            @color
+                        </a>
+                    </li>
+                }
+                <li><hr class="dropdown-divider"/></li>
+                <li>
+                    <a class="dropdown-item" href="#" @onclick:preventDefault @onclick="() => SetBackgroundColor(null)">
+                        <span style="display:inline-block;width:16px;height:16px;background:linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%),linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%);background-size:8px 8px;background-position:0 0,4px 4px;border:1px solid #ccc;margin-right:8px;"></span>
+                        Без цвета
+                    </a>
+                </li>
+            </ul>
         </div>
-        <div class="text-center text-secondary small style-labe">
-            Выравнивание
-        </div>
     </div>
-    <div class="p-0" style="width: 1px;">
-        <div class="vr h-100 m-0"></div>
+
+    <div class="vr h-100 mx-1"></div>
+
+    @* Horizontal Alignment *@
+    <div class="btn-group" role="group">
+        <button type="button" class="btn btn-sm @(GetAlignLeftClass())" 
+                disabled="@IsSelectionEmpty"
+                @onclick="() => ApplyHorizontalAlign("Start")" 
+                title="По левому краю">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16"/>
+                <path d="M4 12h10"/>
+                <path d="M4 18h16"/>
+            </svg>
+        </button>
+        <button type="button" class="btn btn-sm @(GetAlignCenterClass())" 
+                disabled="@IsSelectionEmpty"
+                @onclick="() => ApplyHorizontalAlign("Center")" 
+                title="По центру">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16"/>
+                <path d="M7 12h10"/>
+                <path d="M4 18h16"/>
+            </svg>
+        </button>
+        <button type="button" class="btn btn-sm @(GetAlignRightClass())" 
+                disabled="@IsSelectionEmpty"
+                @onclick="() => ApplyHorizontalAlign("End")" 
+                title="По правому краю">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16"/>
+                <path d="M10 12h10"/>
+                <path d="M4 18h16"/>
+            </svg>
+        </button>
+    </div>
+
+    @* Vertical Alignment *@
+    <div class="btn-group" role="group">
+        <button type="button" class="btn btn-sm @(GetAlignTopClass())" 
+                disabled="@IsSelectionEmpty"
+                @onclick="() => ApplyVerticalAlign("Start")" 
+                title="По верхнему краю">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 4h12"/>
+                <path d="M8 8h8"/>
+                <path d="M9 12h6"/>
+                <path d="M10 16h4"/>
+            </svg>
+        </button>
+        <button type="button" class="btn btn-sm @(GetAlignMiddleClass())" 
+                disabled="@IsSelectionEmpty"
+                @onclick="() => ApplyVerticalAlign("Center")" 
+                title="По середине">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 6h12"/>
+                <path d="M9 10h6"/>
+                <path d="M9 14h6"/>
+                <path d="M6 18h12"/>
+            </svg>
+        </button>
+        <button type="button" class="btn btn-sm @(GetAlignBottomClass())" 
+                disabled="@IsSelectionEmpty"
+                @onclick="() => ApplyVerticalAlign("End")" 
+                title="По нижнему краю">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 8h4"/>
+                <path d="M9 12h6"/>
+                <path d="M8 16h8"/>
+                <path d="M6 20h12"/>
+            </svg>
+        </button>
+    </div>
+
+    <div class="vr h-100 mx-1"></div>
+
+    @* Wrap Text *@
+    <div class="btn-group" role="group">
+        <button type="button" class="btn btn-sm @(GetWrapClass())" 
+                disabled="@IsSelectionEmpty"
+                @onclick="ToggleWrap" 
+                title="Перенос текста">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16"/>
+                <path d="M4 12h11a3 3 0 1 1 0 6h-1"/>
+                <path d="m16 16-2 2 2 2"/>
+                <path d="M4 18h6"/>
+            </svg>
+        </button>
     </div>
 </div>
 
 @code {
+    private string currentFontFamily = "Arial";
+    private string currentFontSize = "11";
+    private string currentColor = "#000000";
+    private string? currentBgColor;
+    private bool isBold;
+    private bool isItalic;
+    private bool isUnderline;
+    private bool isWrapped;
+    private string currentHAlign = "Start";
+    private string currentVAlign = "Center";
+
+    private readonly string[] colors = new[]
+    {
+        "#000000", "#FFFFFF", "#FF0000", "#00FF00", "#0000FF",
+        "#FFFF00", "#FF00FF", "#00FFFF", "#808080", "#C0C0C0",
+        "#800000", "#008000", "#000080", "#808000", "#800080",
+        "#008080", "#FFA500", "#800080", "#A52A2A", "#FFC0CB"
+    };
+
+    private bool IsSelectionEmpty => WorkbookService.ActiveSheet?.Selection.IsEmpty() ?? true;
 
     protected override void OnInitialized()
     {
         WorkbookService.OnActiveSheetChanged += HandleActiveSheetChanged;
+        WorkbookService.OnSelectionChanged += HandleSelectionChanged;
+        WorkbookService.OnFormatChanged += HandleFormatChanged;
         HandleActiveSheetChanged();
     }
 
     private void HandleActiveSheetChanged()
     {
-        StateHasChanged();
+        UpdateCurrentFormat();
+        InvokeAsync(StateHasChanged);
     }
+
+    private void HandleSelectionChanged()
+    {
+        UpdateCurrentFormat();
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void HandleFormatChanged()
+    {
+        UpdateCurrentFormat();
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void UpdateCurrentFormat()
+    {
+        if (WorkbookService.ActiveSheet == null || IsSelectionEmpty)
+        {
+            ResetFormat();
+            return;
+        }
+
+        var format = WorkbookService.GetActiveFormat();
+        
+        currentFontFamily = format.FontFamily ?? "Arial";
+        currentFontSize = format.FontSize > 0 ? format.FontSize.ToString("F0") : "11";
+        currentColor = format.ForegroundColor ?? "#000000";
+        currentBgColor = format.BackgroundColor;
+        isBold = format.FontWeight == "bold";
+        isItalic = format.FontStyle == "italic";
+        isUnderline = format.TextDecoration == "underline";
+        isWrapped = format.TextWrap == TextWrapping.Wrap;
+        currentHAlign = format.HorizontalTextAlign ?? "Start";
+        currentVAlign = format.VerticalTextAlign ?? "Center";
+    }
+
+    private void ResetFormat()
+    {
+        currentFontFamily = "Arial";
+        currentFontSize = "11";
+        currentColor = "#000000";
+        currentBgColor = null;
+        isBold = false;
+        isItalic = false;
+        isUnderline = false;
+        isWrapped = false;
+        currentHAlign = "Start";
+        currentVAlign = "Center";
+    }
+
+    private void OnFontFamilyChanged(ChangeEventArgs e)
+    {
+        if (e.Value != null)
+        {
+            currentFontFamily = e.Value.ToString()!;
+            WorkbookService.SetFontFamily(currentFontFamily);
+        }
+    }
+
+    private void OnFontSizeChanged(ChangeEventArgs e)
+    {
+        if (e.Value != null && double.TryParse(e.Value.ToString(), out var size))
+        {
+            currentFontSize = e.Value.ToString()!;
+            WorkbookService.SetFontSize(size);
+        }
+    }
+
+    private void ToggleBold()
+    {
+        WorkbookService.ToggleBold();
+    }
+
+    private void ToggleItalic()
+    {
+        WorkbookService.ToggleItalic();
+    }
+
+    private void ToggleUnderline()
+    {
+        WorkbookService.ToggleUnderline();
+    }
+
+    private void ToggleWrap()
+    {
+        WorkbookService.ToggleWrap();
+    }
+
+    private void SetTextColor(string? color)
+    {
+        currentColor = color ?? "#000000";
+        WorkbookService.SetTextColor(currentColor);
+    }
+
+    private void SetBackgroundColor(string? color)
+    {
+        currentBgColor = color;
+        if (color != null)
+            WorkbookService.SetBackgroundColor(color);
+        else
+            WorkbookService.ApplyFormat(new CellFormat { BackgroundColor = null });
+    }
+
+    private void ApplyHorizontalAlign(string align)
+    {
+        currentHAlign = align;
+        WorkbookService.ApplyHorizontalAlign(align);
+    }
+
+    private void ApplyVerticalAlign(string align)
+    {
+        currentVAlign = align;
+        WorkbookService.ApplyVerticalAlign(align);
+    }
+
+    private string GetBoldClass() => isBold ? "active" : "";
+    private string GetItalicClass() => isItalic ? "active" : "";
+    private string GetUnderlineClass() => isUnderline ? "active" : "";
+    private string GetWrapClass() => isWrapped ? "active" : "";
+
+    private string GetAlignLeftClass() => currentHAlign == "Start" ? "active" : "";
+    private string GetAlignCenterClass() => currentHAlign == "Center" ? "active" : "";
+    private string GetAlignRightClass() => currentHAlign == "End" ? "active" : "";
+
+    private string GetAlignTopClass() => currentVAlign == "Start" ? "active" : "";
+    private string GetAlignMiddleClass() => currentVAlign == "Center" ? "active" : "";
+    private string GetAlignBottomClass() => currentVAlign == "End" ? "active" : "";
+
     public void Dispose()
     {
         WorkbookService.OnActiveSheetChanged -= HandleActiveSheetChanged;
+        WorkbookService.OnSelectionChanged -= HandleSelectionChanged;
+        WorkbookService.OnFormatChanged -= HandleFormatChanged;
     }
 }
