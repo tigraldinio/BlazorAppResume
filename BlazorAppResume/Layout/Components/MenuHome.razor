@@ -1,131 +1,298 @@
-﻿﻿@using BlazorAppResume.Services
+@using BlazorAppResume.Services
 @using BlazorDatasheet.Core.Formats
 @using BlazorDatasheet.Core.Data
 @inject WorkbookService WorkbookService
 @implements IDisposable
 
+@* Ribbon-панель "Главная" в стиле MS Excel Online *@
+<div class="d-flex flex-nowrap align-items-stretch gap-1 px-2 py-1 bg-white border-bottom">
 
-<div class="d-flex flex-wrap align-items-center gap-2 px-2 py-1 h-100">
-
-    <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
-        <div class="d-flex flex-column align-items-center gap-2">
-            <div class="hstack gap-2">
-                <select class="form-select form-select-sm"
-                        value="@currentFontFamily"
-                        @onchange="OnFontFamilyChanged"
-                        disabled="@IsSelectionEmpty"
-                        title="Шрифт">
-                    <option value="Arial">Arial</option>
-                    <option value="Calibri">Calibri</option>
-                    <option value="Cambria">Cambria</option>
-                    <option value="Candara">Candara</option>
-                    <option value="Consolas">Consolas</option>
-                    <option value="Corbel">Corbel</option>
-                    <option value="Courier New">Courier New</option>
-                    <option value="Georgia">Georgia</option>
-                    <option value="Lucida Console">Lucida Console</option>
-                    <option value="Segoe UI">Segoe UI</option>
-                    <option value="Tahoma">Tahoma</option>
-                    <option value="Times New Roman">Times New Roman</option>
-                    <option value="Trebuchet MS">Trebuchet MS</option>
-                    <option value="Verdana">Verdana</option>
-                </select>
+    @* Группа: Шрифт *@
+    <div class="d-flex flex-column align-items-center px-2 border-end">
+        <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
+            @* Выбор шрифта *@
+            <select class="form-select form-select-sm"
+                    style="width: 140px; font-family: 'Segoe UI', Calibri, Arial, sans-serif;"
+                    value="@currentFontFamily"
+                    @onchange="OnFontFamilyChanged"
+                    disabled="@IsSelectionEmpty"
+                    title="Шрифт">
+                <option value="Arial">Arial</option>
+                <option value="Calibri">Calibri</option>
+                <option value="Cambria">Cambria</option>
+                <option value="Candara">Candara</option>
+                <option value="Consolas">Consolas</option>
+                <option value="Corbel">Corbel</option>
+                <option value="Courier New">Courier New</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Lucida Console">Lucida Console</option>
+                <option value="Segoe UI">Segoe UI</option>
+                <option value="Tahoma">Tahoma</option>
+                <option value="Times New Roman">Times New Roman</option>
+                <option value="Trebuchet MS">Trebuchet MS</option>
+                <option value="Verdana">Verdana</option>
+            </select>
+            @* Выбор размера *@
+            <select class="form-select form-select-sm"
+                    style="width: 60px;"
+                    value="@currentFontSize"
+                    @onchange="OnFontSizeChanged"
+                    disabled="@IsSelectionEmpty"
+                    title="Размер шрифта">
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="14">14</option>
+                <option value="16">16</option>
+                <option value="18">18</option>
+                <option value="20">20</option>
+                <option value="24">24</option>
+            </select>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-1">
+            @* Жирный *@
+            <button type="button" 
+                    class="btn btn-sm border-0 rounded-1 px-2 py-1"
+                    style="font-weight: bold; min-width: 32px;"
+                    title="Жирный (Ctrl+B)"
+                    @onclick="ToggleBold"
+                    disabled="@IsSelectionEmpty">
+                @(isBold ? "Ж" : "Ж")
+            </button>
+            @* Курсив *@
+            <button type="button" 
+                    class="btn btn-sm border-0 rounded-1 px-2 py-1"
+                    style="font-style: italic; min-width: 32px;"
+                    title="Курсив (Ctrl+I)"
+                    @onclick="ToggleItalic"
+                    disabled="@IsSelectionEmpty">
+                К
+            </button>
+            @* Подчеркнутый *@
+            <button type="button" 
+                    class="btn btn-sm border-0 rounded-1 px-2 py-1"
+                    style="text-decoration: underline; min-width: 32px;"
+                    title="Подчеркнутый (Ctrl+U)"
+                    @onclick="ToggleUnderline"
+                    disabled="@IsSelectionEmpty">
+                Ч
+            </button>
+            @* Цвет текста *@
+            <div class="dropdown dropup">
+                <button type="button" 
+                        class="btn btn-sm border-0 rounded-1 px-2 py-1 btn-light"
+                        title="Цвет текста"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        disabled="@IsSelectionEmpty">
+                    A<span style="color: @currentColor;">▾</span>
+                </button>
+                <ul class="dropdown-menu p-2" style="min-width: 180px;">
+                    <li class="mb-1"><small class="text-muted">Стандартные цвета</small></li>
+                    <li class="d-flex flex-wrap gap-1 mb-2">
+                        @foreach (var color in colors.Take(10))
+                        {
+                            <button type="button" 
+                                    class="border rounded-1 p-1"
+                                    style="width: 20px; height: 20px; background-color: @color;"
+                                    @onclick="() => SetTextColor(color)"
+                                    title="@color">
+                            </button>
+                        }
+                    </li>
+                    <li class="mb-1"><small class="text-muted">Цвета темы</small></li>
+                    <li class="d-flex flex-wrap gap-1">
+                        @foreach (var color in colors.Skip(10))
+                        {
+                            <button type="button" 
+                                    class="border rounded-1 p-1"
+                                    style="width: 20px; height: 20px; background-color: @color;"
+                                    @onclick="() => SetTextColor(color)"
+                                    title="@color">
+                            </button>
+                        }
+                    </li>
+                </ul>
             </div>
-            <div class="hstack gap-3">
-                <button type="button" class="btn btn-sm btn-outline-dark fw-bold" @onclick="ToggleBold">
-                    Ж
+            @* Цвет фона *@
+            <div class="dropdown dropup">
+                <button type="button" 
+                        class="btn btn-sm border-0 rounded-1 px-2 py-1 btn-light"
+                        title="Цвет заливки"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        disabled="@IsSelectionEmpty">
+                    🪣<span style="color: @(currentBgColor ?? "transparent");">▾</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-dark fst-italic" @onclick="ToggleItalic">
-                    К
-                </button>
-                <button type="button" class="btn btn-sm btn-outline-dark text-decoration-underline" @onclick="ToggleUnderline">
-                    Ч
-                </button>
+                <ul class="dropdown-menu p-2" style="min-width: 180px;">
+                    <li class="mb-1"><small class="text-muted">Цвета заливки</small></li>
+                    <li class="d-flex flex-wrap gap-1 mb-2">
+                        <button type="button" 
+                                class="border rounded-1 p-1"
+                                style="width: 20px; height: 20px; background-color: transparent; background-image: linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%); background-size: 4px 4px;"
+                                @onclick="() => SetBackgroundColor(null)"
+                                title="Без цвета">
+                        </button>
+                        @foreach (var color in colors)
+                        {
+                            <button type="button" 
+                                    class="border rounded-1 p-1"
+                                    style="width: 20px; height: 20px; background-color: @color;"
+                                    @onclick="() => SetBackgroundColor(color)"
+                                    title="@color">
+                            </button>
+                        }
+                    </li>
+                </ul>
             </div>
         </div>
-        <div class="text-center text-secondary small style-labe">
+        <div class="text-center text-secondary small mt-1" style="font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 10px;">
             Шрифт
         </div>
     </div>
 
-    <div class="vr h-100 mx-1"></div>
-
-    <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
-        <div class="d-flex flex-column justify-content-between gap-3">
-            <div class="hstack gap-2">
-                <button type="button" class="btn btn-sm btn-outline-dark" title="По верхнему краю">
-                    ⎺
-                </button>
-                <button type="button" class="btn btn-sm btn-outline-dark" title="По центру">
-                    -
-                </button>
-                <button type="button" class="btn btn-sm btn-outline-dark" title="По нижнему краю">
-                    ⎽
-                </button>
-            </div>
-            <div class="hstack gap-4">
-                <button type="button" class="btn btn-sm btn-outline-dark" title="По ширине">
-                    []
-                </button>
-                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyHorizontalAlign("Start")' title="По левому краю">
-                    [
-                </button>
-                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyHorizontalAlign("Center")' title="По центру">
-                    |
-                </button>
-                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyHorizontalAlign("End")' title="По правому краю">
-                    ]
-                </button>
-            </div>
+    @* Группа: Выравнивание *@
+    <div class="d-flex flex-column align-items-center px-2 border-end">
+        <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
+            @* Вертикальное выравнивание *@
+            <button type="button" 
+                    class="btn btn-sm border-0 rounded-1 px-2 py-1 btn-light"
+                    title="По верхнему краю"
+                    @onclick='() => ApplyVerticalAlign("Start")'
+                    disabled="@IsSelectionEmpty">
+                ⎺
+            </button>
+            <button type="button" 
+                    class="btn btn-sm border-0 rounded-1 px-2 py-1 btn-light"
+                    title="По центру (верт.)"
+                    @onclick='() => ApplyVerticalAlign("Center")'
+                    disabled="@IsSelectionEmpty">
+                ─
+            </button>
+            <button type="button" 
+                    class="btn btn-sm border-0 rounded-1 px-2 py-1 btn-light"
+                    title="По нижнему краю"
+                    @onclick='() => ApplyVerticalAlign("End")'
+                    disabled="@IsSelectionEmpty">
+                ⎽
+            </button>
         </div>
-        <div class="text-center text-secondary small style-labe">
+        <div class="d-flex flex-wrap align-items-center gap-1">
+            @* Горизонтальное выравнивание *@
+            <button type="button" 
+                    class="btn btn-sm border-0 rounded-1 px-2 py-1 btn-light"
+                    title="По левому краю"
+                    @onclick='() => ApplyHorizontalAlign("Start")'
+                    disabled="@IsSelectionEmpty">
+                ⫷
+            </button>
+            <button type="button" 
+                    class="btn btn-sm border-0 rounded-1 px-2 py-1 btn-light"
+                    title="По центру"
+                    @onclick='() => ApplyHorizontalAlign("Center")'
+                    disabled="@IsSelectionEmpty">
+                │
+            </button>
+            <button type="button" 
+                    class="btn btn-sm border-0 rounded-1 px-2 py-1 btn-light"
+                    title="По правому краю"
+                    @onclick='() => ApplyHorizontalAlign("End")'
+                    disabled="@IsSelectionEmpty">
+                ⫸
+            </button>
+            @* Перенос текста *@
+            <button type="button" 
+                    class="btn btn-sm border-0 rounded-1 px-2 py-1 btn-light"
+                    title="Перенос текста"
+                    @onclick="ToggleWrap"
+                    disabled="@IsSelectionEmpty">
+                ↩
+            </button>
+        </div>
+        <div class="text-center text-secondary small mt-1" style="font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 10px;">
             Выравнивание
         </div>
     </div>
 
-    <div class="vr h-100 mx-1"></div>
-
-    <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
-        <div class="d-flex flex-column align-items-center gap-2">
-            <div class="hstack gap-1">
-                <button type="button" class="btn btn-sm btn-outline-dark" @onclick="ToggleWrap" title="Очистить формат">
-                    Перенос текста
-                </button>
-            </div>
-            <div class="hstack gap-1">
-                <button type="button" class="btn btn-sm btn-outline-dark" title="Очистить формат">
-                    Очистить формат
-                </button>
-            </div>
-
+    @* Группа: Формат *@
+    <div class="d-flex flex-column align-items-center px-2 border-end">
+        <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
+            @* Формат числа *@
+            <select class="form-select form-select-sm"
+                    style="width: 120px;"
+                    value="@currentNumberFormat"
+                    @onchange="OnNumberFormatChanged"
+                    disabled="@IsSelectionEmpty"
+                    title="Формат числа">
+                <option value="General">Общий</option>
+                <option value="N2">Числовой (2 знака)</option>
+                <option value="C2">Денежный</option>
+                <option value="P2">Процентный</option>
+                <option value="d.MM.yyyy">Дата (краткая)</option>
+                <option value="dd MMMM yyyy">Дата (полная)</option>
+                <option value="hh:mm">Время</option>
+            </select>
         </div>
-        <div class="text-center text-secondary small style-labe">
+        <div class="d-flex flex-wrap align-items-center gap-1">
+            @* Очистить формат *@
+            <button type="button" 
+                    class="btn btn-sm border-0 rounded-1 px-2 py-1 btn-light"
+                    title="Очистить формат"
+                    @onclick="ClearFormat"
+                    disabled="@IsSelectionEmpty">
+                🧹 Очистить
+            </button>
+        </div>
+        <div class="text-center text-secondary small mt-1" style="font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 10px;">
             Формат
         </div>
     </div>
 
-    <div class="vr h-100 mx-1"></div>
-
-    <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
-        <div class="d-flex flex-column align-items-center gap-1">
-            <div class="hstack gap-1">
-                <div class="hstack gap-2">
-                    <button type="button" class="btn btn-sm btn-outline-dark" title="Объеденить ячейки">
-                        [  ]
-                    </button>
-                    <button type="button" class="btn btn-sm btn-outline-dark" title="ПРазделить ячейки">
-                        [][]
-                    </button>
-                </div>
-            </div>
-
+    @* Группа: Ячейка *@
+    <div class="d-flex flex-column align-items-center px-2">
+        <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
+            @* Объединить ячейки *@
+            <button type="button" 
+                    class="btn btn-sm border-0 rounded-1 px-2 py-1 btn-light"
+                    title="Объединить ячейки"
+                    @onclick="MergeCells"
+                    disabled="@IsSelectionEmpty">
+                ⤢
+            </button>
+            @* Разъединить ячейки *@
+            <button type="button" 
+                    class="btn btn-sm border-0 rounded-1 px-2 py-1 btn-light"
+                    title="Разъединить ячейки"
+                    @onclick="UnmergeCells"
+                    disabled="@IsSelectionEmpty">
+                ⤡
+            </button>
         </div>
-        <div class="text-center text-secondary small style-labe">
+        <div class="d-flex flex-wrap align-items-center gap-1">
+            @* Границы *@
+            <div class="dropdown dropup">
+                <button type="button" 
+                        class="btn btn-sm border-0 rounded-1 px-2 py-1 btn-light"
+                        title="Границы"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        disabled="@IsSelectionEmpty">
+                    ▦
+                </button>
+                <ul class="dropdown-menu">
+                    <li><button type="button" class="dropdown-item" @onclick="() => ApplyBorders("All")">Все границы</button></li>
+                    <li><button type="button" class="dropdown-item" @onclick="() => ApplyBorders("Outside")">Внешние границы</button></li>
+                    <li><button type="button" class="dropdown-item" @onclick="() => ApplyBorders("None")">Без границ</button></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center text-secondary small mt-1" style="font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 10px;">
             Ячейка
         </div>
     </div>
 
-    <div class="vr h-100 mx-1"></div>
 </div>
 
 @code {
@@ -139,6 +306,7 @@
     private bool isWrapped;
     private string currentHAlign = "Start";
     private string currentVAlign = "Center";
+    private string currentNumberFormat = "General";
 
     private readonly string[] colors = new[]
     {
@@ -186,8 +354,8 @@
 
         var format = WorkbookService.GetActiveFormat();
 
-        //currentFontFamily = format.FontFamily ?? "Arial";
-        //currentFontSize = format.FontSize > 0 ? format.FontSize.ToString("F0") : "11";
+        currentFontFamily = format.FontFamily ?? "Arial";
+        currentFontSize = format.FontSize > 0 ? format.FontSize.ToString("F0") : "11";
         currentColor = format.ForegroundColor ?? "#000000";
         currentBgColor = format.BackgroundColor;
         isBold = format.FontWeight == "bold";
@@ -217,12 +385,7 @@
         if (e.Value != null)
         {
             currentFontFamily = e.Value.ToString()!;
-            var format = WorkbookService.GetActiveFormat();
-
-            format.FontStyle = currentFontFamily;
-
-            WorkbookService.ApplyFormat(format);
-            //SetFontFamily(currentFontFamily);
+            WorkbookService.ApplyFormat(new CellFormat { FontFamily = currentFontFamily });
         }
     }
 
@@ -231,7 +394,7 @@
         if (e.Value != null && double.TryParse(e.Value.ToString(), out var size))
         {
             currentFontSize = e.Value.ToString()!;
-            //WorkbookService.SetFontSize(size);
+            WorkbookService.ApplyFormat(new CellFormat { FontSize = size });
         }
     }
 
@@ -252,7 +415,9 @@
 
     private void ToggleWrap()
     {
-        //WorkbookService.ToggleWrap();
+        var currentFormat = WorkbookService.GetActiveFormat();
+        var isWrapped = currentFormat.TextWrap == TextWrapping.Wrap;
+        WorkbookService.ApplyFormat(new CellFormat { TextWrap = isWrapped ? TextWrapping.NoWrap : TextWrapping.Wrap });
     }
 
     private void SetTextColor(string? color)
@@ -273,27 +438,73 @@
     private void ApplyHorizontalAlign(string align)
     {
         currentHAlign = align;
-        //WorkbookService.ApplyHorizontalAlign(align);
+        var textAlign = align switch
+        {
+            "Start" => TextAlign.Start,
+            "Center" => TextAlign.Center,
+            "End" => TextAlign.End,
+            _ => TextAlign.Start
+        };
+        WorkbookService.ApplyFormat(new CellFormat { HorizontalTextAlign = textAlign });
     }
 
     private void ApplyVerticalAlign(string align)
     {
         currentVAlign = align;
-        //WorkbookService.ApplyVerticalAlign(align);
+        var textAlign = align switch
+        {
+            "Start" => TextAlign.Start,
+            "Center" => TextAlign.Center,
+            "End" => TextAlign.End,
+            _ => TextAlign.Start
+        };
+        WorkbookService.ApplyFormat(new CellFormat { VerticalTextAlign = textAlign });
     }
 
-    private string GetBoldClass() => isBold ? "active" : "";
-    private string GetItalicClass() => isItalic ? "active" : "";
-    private string GetUnderlineClass() => isUnderline ? "active" : "";
-    private string GetWrapClass() => isWrapped ? "active" : "";
+    private void OnNumberFormatChanged(ChangeEventArgs e)
+    {
+        if (e.Value != null)
+        {
+            currentNumberFormat = e.Value.ToString()!;
+            WorkbookService.ApplyFormat(new CellFormat { NumberFormat = currentNumberFormat });
+        }
+    }
 
-    private string GetAlignLeftClass() => currentHAlign == "Start" ? "active" : "";
-    private string GetAlignCenterClass() => currentHAlign == "Center" ? "active" : "";
-    private string GetAlignRightClass() => currentHAlign == "End" ? "active" : "";
+    private void ClearFormat()
+    {
+        WorkbookService.ApplyFormat(new CellFormat());
+    }
 
-    private string GetAlignTopClass() => currentVAlign == "Start" ? "active" : "";
-    private string GetAlignMiddleClass() => currentVAlign == "Center" ? "active" : "";
-    private string GetAlignBottomClass() => currentVAlign == "End" ? "active" : "";
+    private void MergeCells()
+    {
+        if (WorkbookService.ActiveSheet != null && !IsSelectionEmpty)
+        {
+            var range = WorkbookService.ActiveSheet.Selection.Ranges.FirstOrDefault();
+            if (range != null)
+            {
+                WorkbookService.ActiveSheet.Merges.Add(range);
+            }
+        }
+    }
+
+    private void UnmergeCells()
+    {
+        if (WorkbookService.ActiveSheet != null && !IsSelectionEmpty)
+        {
+            var range = WorkbookService.ActiveSheet.Selection.Ranges.FirstOrDefault();
+            if (range != null)
+            {
+                WorkbookService.ActiveSheet.Merges.Remove(range);
+            }
+        }
+    }
+
+    private void ApplyBorders(string borderType)
+    {
+        // Placeholder for border functionality
+        // BlazorDatasheet does not have direct border API in v0.15.0
+        // This would require custom implementation
+    }
 
     public void Dispose()
     {
