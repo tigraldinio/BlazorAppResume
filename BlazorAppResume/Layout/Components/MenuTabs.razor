@@ -1,15 +1,63 @@
 ﻿@using BlazorAppResume.Layout.Components
-<nav class="px-2">
-    <div class="nav nav-tabs border-bottom-0" role="tablist">
-        <button class="nav-link p-1 active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Главная</button>
-        <button class="nav-link p-1 link-light" id="nav-disabled-tab" data-bs-toggle="tab" data-bs-target="#nav-disabled" type="button" role="tab" aria-controls="nav-disabled" aria-selected="false" disabled>Данные</button>
-        <button class="nav-link p-1 link-light" id="nav-about-tab" data-bs-toggle="tab" data-bs-target="#nav-about" type="button" role="tab" aria-controls="nav-about" aria-selected="false">Справка</button>
-    </div>
-</nav>
-<div class="tab-content bg-white text-dark" style="height:80px;">
-    <div class="tab-pane fade show active h-100" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab" tabindex="0">
-        <MenuHome/>
-    </div>
-    <div class="tab-pane fade" id="nav-disabled" role="tabpanel" aria-labelledby="nav-disabled-tab" tabindex="0">2</div>
-    <div class="tab-pane fade" id="nav-about" role="tabpanel" aria-labelledby="nav-profile-tab" tabindex="0">3</div>
+
+<div class="px-2">
+    <ul class="nav nav-tabs border-bottom-0" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link p-1 @(IsActiveTab("home") ? "active" : "text-muted")"
+                    type="button"
+                    role="tab"
+                    aria-selected="@IsActiveTab("home").ToString().ToLower()"
+                    @onclick='() => SelectTab("home")'>
+                Главная
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link p-1 text-black-50 opacity-50"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    disabled>
+                Данные
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link p-1 @(IsActiveTab("about") ? "active" : "text-muted")"
+                    type="button"
+                    role="tab"
+                    aria-selected="@IsActiveTab("about").ToString().ToLower()"
+                    @onclick='() => SelectTab("about")'>
+                Справка
+            </button>
+        </li>
+    </ul>
 </div>
+
+<div class="tab-content bg-white text-dark border-top" style="height:120px;">
+    @if (activeTab == "home")
+    {
+        <div class="tab-pane fade show active h-100" role="tabpanel" tabindex="0">
+            <MenuHome />
+        </div>
+    }
+    else if (activeTab == "about")
+    {
+        <div class="tab-pane fade show active h-100 p-2" role="tabpanel" tabindex="0">
+            <span class="small text-secondary">Справка о редакторе резюме в стиле Excel.</span>
+        </div>
+    }
+</div>
+
+@code {
+    private string activeTab = "home";
+
+    private void SelectTab(string tab)
+    {
+        if (activeTab != tab)
+        {
+            activeTab = tab;
+            // StateHasChanged() вызывать необязательно, Blazor сам перерендерит компонент при изменении параметров UI
+        }
+    }
+
+    private bool IsActiveTab(string tab) => activeTab == tab;
+}

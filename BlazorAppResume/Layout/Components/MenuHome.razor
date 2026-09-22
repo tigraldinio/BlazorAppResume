@@ -1,46 +1,304 @@
-﻿@using BlazorAppResume.Services
+﻿﻿@using BlazorAppResume.Services
+@using BlazorDatasheet.Core.Formats
+@using BlazorDatasheet.Core.Data
 @inject WorkbookService WorkbookService
 @implements IDisposable
 
-<div class="row h-100 g-0 h-100 align-items-stretch">
+
+<div class="d-flex flex-wrap align-items-center gap-2 px-2 py-1 h-100">
+
     <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
-        <div class="d-flex align-items-center gap-1">
-            <small class="text-muted">[Иконки шрифтов]</small>
+        <div class="d-flex flex-column align-items-center gap-2">
+            <div class="hstack gap-2">
+                <select class="form-select form-select-sm"
+                        value="@currentFontFamily"
+                        @onchange="OnFontFamilyChanged"
+                        disabled="@IsSelectionEmpty"
+                        title="Шрифт">
+                    <option value="Arial">Arial</option>
+                    <option value="Calibri">Calibri</option>
+                    <option value="Cambria">Cambria</option>
+                    <option value="Candara">Candara</option>
+                    <option value="Consolas">Consolas</option>
+                    <option value="Corbel">Corbel</option>
+                    <option value="Courier New">Courier New</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Lucida Console">Lucida Console</option>
+                    <option value="Segoe UI">Segoe UI</option>
+                    <option value="Tahoma">Tahoma</option>
+                    <option value="Times New Roman">Times New Roman</option>
+                    <option value="Trebuchet MS">Trebuchet MS</option>
+                    <option value="Verdana">Verdana</option>
+                </select>
+            </div>
+            <div class="hstack gap-3">
+                <button type="button" class="btn btn-sm btn-outline-dark fw-bold" @onclick="ToggleBold">
+                    Ж
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-dark fst-italic" @onclick="ToggleItalic">
+                    К
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-dark text-decoration-underline" @onclick="ToggleUnderline">
+                    Ч
+                </button>
+            </div>
         </div>
         <div class="text-center text-secondary small style-labe">
             Шрифт
         </div>
     </div>
-    <div class="p-0" style="width: 1px;">
-        <div class="vr h-100 m-0"></div>
-    </div>
+
+    <div class="vr h-100 mx-1"></div>
+
     <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
-        <div class="d-flex align-items-center gap-1">
-            <small class="text-muted">[Иконки выравнивания]</small>
+        <div class="d-flex flex-column justify-content-between gap-3">
+            <div class="hstack gap-2">
+                <button type="button" class="btn btn-sm btn-outline-dark" title="По верхнему краю">
+                    ⎺
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-dark" title="По центру">
+                    -
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-dark" title="По нижнему краю">
+                    ⎽
+                </button>
+            </div>
+            <div class="hstack gap-4">
+                <button type="button" class="btn btn-sm btn-outline-dark" title="По ширине">
+                    []
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyHorizontalAlign("Start")' title="По левому краю">
+                    [
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyHorizontalAlign("Center")' title="По центру">
+                    |
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyHorizontalAlign("End")' title="По правому краю">
+                    ]
+                </button>
+            </div>
         </div>
         <div class="text-center text-secondary small style-labe">
             Выравнивание
         </div>
     </div>
-    <div class="p-0" style="width: 1px;">
-        <div class="vr h-100 m-0"></div>
+
+    <div class="vr h-100 mx-1"></div>
+
+    <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
+        <div class="d-flex flex-column align-items-center gap-2">
+            <div class="hstack gap-1">
+                <button type="button" class="btn btn-sm btn-outline-dark" @onclick="ToggleWrap" title="Очистить формат">
+                    Перенос текста
+                </button>
+            </div>
+            <div class="hstack gap-1">
+                <button type="button" class="btn btn-sm btn-outline-dark" title="Очистить формат">
+                    Очистить формат
+                </button>
+            </div>
+
+        </div>
+        <div class="text-center text-secondary small style-labe">
+            Формат
+        </div>
     </div>
+
+    <div class="vr h-100 mx-1"></div>
+
+    <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
+        <div class="d-flex flex-column align-items-center gap-1">
+            <div class="hstack gap-1">
+                <div class="hstack gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-dark" title="Объеденить ячейки">
+                        [  ]
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-dark" title="ПРазделить ячейки">
+                        [][]
+                    </button>
+                </div>
+            </div>
+
+        </div>
+        <div class="text-center text-secondary small style-labe">
+            Ячейка
+        </div>
+    </div>
+
+    <div class="vr h-100 mx-1"></div>
 </div>
 
 @code {
+    private string currentFontFamily = "Arial";
+    private string currentFontSize = "11";
+    private string currentColor = "#000000";
+    private string? currentBgColor;
+    private bool isBold;
+    private bool isItalic;
+    private bool isUnderline;
+    private bool isWrapped;
+    private string currentHAlign = "Start";
+    private string currentVAlign = "Center";
+
+    private readonly string[] colors = new[]
+    {
+        "#000000", "#FFFFFF", "#FF0000", "#00FF00", "#0000FF",
+        "#FFFF00", "#FF00FF", "#00FFFF", "#808080", "#C0C0C0",
+        "#800000", "#008000", "#000080", "#808000", "#800080",
+        "#008080", "#FFA500", "#800080", "#A52A2A", "#FFC0CB"
+    };
+
+    private bool IsSelectionEmpty => WorkbookService.ActiveSheet?.Selection.IsEmpty() ?? true;
 
     protected override void OnInitialized()
     {
         WorkbookService.OnActiveSheetChanged += HandleActiveSheetChanged;
+        WorkbookService.OnSelectionChanged += HandleSelectionChanged;
+        WorkbookService.OnFormatChanged += HandleFormatChanged;
         HandleActiveSheetChanged();
     }
 
     private void HandleActiveSheetChanged()
     {
-        StateHasChanged();
+        UpdateCurrentFormat();
+        InvokeAsync(StateHasChanged);
     }
+
+    private void HandleSelectionChanged()
+    {
+        UpdateCurrentFormat();
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void HandleFormatChanged()
+    {
+        UpdateCurrentFormat();
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void UpdateCurrentFormat()
+    {
+        if (WorkbookService.ActiveSheet == null || IsSelectionEmpty)
+        {
+            ResetFormat();
+            return;
+        }
+
+        var format = WorkbookService.GetActiveFormat();
+
+        //currentFontFamily = format.FontFamily ?? "Arial";
+        //currentFontSize = format.FontSize > 0 ? format.FontSize.ToString("F0") : "11";
+        currentColor = format.ForegroundColor ?? "#000000";
+        currentBgColor = format.BackgroundColor;
+        isBold = format.FontWeight == "bold";
+        isItalic = format.FontStyle == "italic";
+        isUnderline = format.TextDecoration == "underline";
+        isWrapped = format.TextWrap == TextWrapping.Wrap;
+        currentHAlign = format.HorizontalTextAlign?.ToString() ?? "Start";
+        currentVAlign = format.VerticalTextAlign?.ToString() ?? "Center";
+    }
+
+    private void ResetFormat()
+    {
+        currentFontFamily = "Arial";
+        currentFontSize = "11";
+        currentColor = "#000000";
+        currentBgColor = null;
+        isBold = false;
+        isItalic = false;
+        isUnderline = false;
+        isWrapped = false;
+        currentHAlign = "Start";
+        currentVAlign = "Center";
+    }
+
+    private void OnFontFamilyChanged(ChangeEventArgs e)
+    {
+        if (e.Value != null)
+        {
+            currentFontFamily = e.Value.ToString()!;
+            var format = WorkbookService.GetActiveFormat();
+
+            format.FontStyle = currentFontFamily;
+
+            WorkbookService.ApplyFormat(format);
+            //SetFontFamily(currentFontFamily);
+        }
+    }
+
+    private void OnFontSizeChanged(ChangeEventArgs e)
+    {
+        if (e.Value != null && double.TryParse(e.Value.ToString(), out var size))
+        {
+            currentFontSize = e.Value.ToString()!;
+            //WorkbookService.SetFontSize(size);
+        }
+    }
+
+    private void ToggleBold()
+    {
+        WorkbookService.ToggleBold();
+    }
+
+    private void ToggleItalic()
+    {
+        WorkbookService.ToggleItalic();
+    }
+
+    private void ToggleUnderline()
+    {
+        WorkbookService.ToggleUnderline();
+    }
+
+    private void ToggleWrap()
+    {
+        //WorkbookService.ToggleWrap();
+    }
+
+    private void SetTextColor(string? color)
+    {
+        currentColor = color ?? "#000000";
+        WorkbookService.SetTextColor(currentColor);
+    }
+
+    private void SetBackgroundColor(string? color)
+    {
+        currentBgColor = color;
+        if (color != null)
+            WorkbookService.SetBackgroundColor(color);
+        else
+            WorkbookService.ApplyFormat(new CellFormat { BackgroundColor = null });
+    }
+
+    private void ApplyHorizontalAlign(string align)
+    {
+        currentHAlign = align;
+        //WorkbookService.ApplyHorizontalAlign(align);
+    }
+
+    private void ApplyVerticalAlign(string align)
+    {
+        currentVAlign = align;
+        //WorkbookService.ApplyVerticalAlign(align);
+    }
+
+    private string GetBoldClass() => isBold ? "active" : "";
+    private string GetItalicClass() => isItalic ? "active" : "";
+    private string GetUnderlineClass() => isUnderline ? "active" : "";
+    private string GetWrapClass() => isWrapped ? "active" : "";
+
+    private string GetAlignLeftClass() => currentHAlign == "Start" ? "active" : "";
+    private string GetAlignCenterClass() => currentHAlign == "Center" ? "active" : "";
+    private string GetAlignRightClass() => currentHAlign == "End" ? "active" : "";
+
+    private string GetAlignTopClass() => currentVAlign == "Start" ? "active" : "";
+    private string GetAlignMiddleClass() => currentVAlign == "Center" ? "active" : "";
+    private string GetAlignBottomClass() => currentVAlign == "End" ? "active" : "";
+
     public void Dispose()
     {
         WorkbookService.OnActiveSheetChanged -= HandleActiveSheetChanged;
+        WorkbookService.OnSelectionChanged -= HandleSelectionChanged;
+        WorkbookService.OnFormatChanged -= HandleFormatChanged;
     }
 }
