@@ -3,52 +3,46 @@
 <div class="px-2">
     <ul class="nav nav-tabs border-bottom-0" role="tablist">
         <li class="nav-item" role="presentation">
-            <button class="nav-link p-1 @(activeTab == "home" ? "active" : "")" 
-                    type="button" 
-                    role="tab" 
-                    aria-selected="@(activeTab == "home")"
-                    @onclick="() => SelectTab("home")">
+            <button class="nav-link p-1 @(IsActiveTab("home") ? "active" : "text-muted")"
+                    type="button"
+                    role="tab"
+                    aria-selected="@IsActiveTab("home").ToString().ToLower()"
+                    @onclick='() => SelectTab("home")'>
                 Главная
             </button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link p-1 link-light @(activeTab == "data" ? "active" : "")" 
-                    type="button" 
-                    role="tab" 
-                    aria-selected="@(activeTab == "data")"
+            <button class="nav-link p-1 text-black-50 opacity-50"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
                     disabled>
                 Данные
             </button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link p-1 link-light @(activeTab == "about" ? "active" : "")" 
-                    type="button" 
-                    role="tab" 
-                    aria-selected="@(activeTab == "about")"
-                    @onclick="() => SelectTab("about")">
+            <button class="nav-link p-1 @(IsActiveTab("about") ? "active" : "text-muted")"
+                    type="button"
+                    role="tab"
+                    aria-selected="@IsActiveTab("about").ToString().ToLower()"
+                    @onclick='() => SelectTab("about")'>
                 Справка
             </button>
         </li>
     </ul>
 </div>
 
-<div class="tab-content bg-white text-dark" style="height:80px;">
+<div class="tab-content bg-white text-dark border-top" style="height:120px;">
     @if (activeTab == "home")
     {
-        <div class="tab-pane fade show active h-100" role="tabpanel" aria-labelledby="nav-home-tab" tabindex="0">
+        <div class="tab-pane fade show active h-100" role="tabpanel" tabindex="0">
             <MenuHome />
-        </div>
-    }
-    else if (activeTab == "data")
-    {
-        <div class="tab-pane fade h-100" role="tabpanel" aria-labelledby="nav-data-tab" tabindex="0">
-            <span class="p-2">Данные</span>
         </div>
     }
     else if (activeTab == "about")
     {
-        <div class="tab-pane fade h-100" role="tabpanel" aria-labelledby="nav-about-tab" tabindex="0">
-            <span class="p-2">Справка о редакторе резюме в стиле Excel.</span>
+        <div class="tab-pane fade show active h-100 p-2" role="tabpanel" tabindex="0">
+            <span class="small text-secondary">Справка о редакторе резюме в стиле Excel.</span>
         </div>
     }
 </div>
@@ -61,7 +55,9 @@
         if (activeTab != tab)
         {
             activeTab = tab;
-            StateHasChanged();
+            // StateHasChanged() вызывать необязательно, Blazor сам перерендерит компонент при изменении параметров UI
         }
     }
+
+    private bool IsActiveTab(string tab) => activeTab == tab;
 }
