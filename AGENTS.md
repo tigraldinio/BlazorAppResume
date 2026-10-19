@@ -21,7 +21,7 @@ Blazor WebAssembly (.NET 10) Excel-style resume editor built on the third-party 
 ## Traps
 
 - `Pages/Home.razor`, `Pages/Counter.razor`, `Pages/Weather.razor` and `Layout/NavMenu.razor` are leftover template scaffolding. `NavMenu` is not rendered anywhere; `/` is still the "Hello, world!" page. The real UI is `/resume` plus the layout chrome.
-- `Layout/PageList.razor` presents `/`, `/resume` and `/weather` as "sheets" (`Лист 1..3`), but only `/resume` hosts a `Datasheet`.
+- `Layout/PageList.razor` presents `/`, `/resume` and `/weather` as "sheets" (`Лист 1..3`), but only `/resume` hosts a `Datasheet`. Its tabs use `text-light`, not `link-light`: `.link-light:hover` is an `!important` rule with higher specificity than the active tab's `text-dark`, so hovering/clicking the active tab would turn its caption near-white on the white active background.
 - In `MenuHome.razor` several ribbon buttons are stubs: `ToggleWrap`, `ApplyHorizontalAlign`, `ApplyVerticalAlign` and `OnFontSizeChanged` only update local fields (service calls commented out). `OnFontFamilyChanged` sets `format.FontStyle = currentFontFamily`, which looks like a bug (font *family*, not style). Confirm intent before "fixing" or trusting these controls.
 - Sheet content is in-memory (`new Sheet(100, 30)` in `Resume.razor`); nothing is persisted, so a reload wipes everything.
 - The grid needs `<link href="_content/BlazorDatasheet/sheet-styles.css">` in `wwwroot/index.html`; without it the sheet renders unstyled. Any additional package static asset must be referenced the same `_content/<package>/...` way.
