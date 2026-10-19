@@ -62,3 +62,13 @@
     .loading-progress-text:after {
         content: var(--blazor-load-percentage-text, "Loading");
     }
+
+/* Ribbon: one row that scrolls horizontally on narrow windows. The scrollbar is hidden so
+   it cannot steal height from the group captions pinned to the bottom edge. */
+.ribbon-scroll {
+    scrollbar-width: none;
+}
+
+    .ribbon-scroll::-webkit-scrollbar {
+        display: none;
+    }
