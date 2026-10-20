@@ -72,6 +72,33 @@ namespace BlazorAppResume.Services
             ApplyFormat(new CellFormat { VerticalTextAlign = align });
         }
 
+        public void ClearFormat()
+        {
+            if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
+                return;
+
+            // SetFormatCommand не умеет удалять формат (в 0.15.0 нет ClearFormatCommand),
+            // поэтому явно перекрываем все свойства, которые выставляет приложение.
+            var clearFormat = new CellFormat
+            {
+                CssVariables = null,
+                FontWeight = null,
+                FontStyle = null,
+                TextDecoration = null,
+                HorizontalTextAlign = null,
+                VerticalTextAlign = null,
+                TextWrap = TextWrapping.Clip
+            };
+
+            _activeSheet.Commands.BeginCommandGroup();
+            foreach (var range in _activeSheet.Selection.Ranges)
+            {
+                range.Format = clearFormat;
+                
+            }
+            _activeSheet.Commands.EndCommandGroup();
+        }
+
         public void ToggleBold()
         {
             var currentFormat = GetActiveFormat();
@@ -91,6 +118,15 @@ namespace BlazorAppResume.Services
             var currentFormat = GetActiveFormat();
             var isUnderline = currentFormat.TextDecoration == "underline";
             ApplyFormat(new CellFormat { TextDecoration = isUnderline ? "none" : "underline" });
+        }
+
+        public void ToggleWrap()
+        {
+            var currentFormat = GetActiveFormat();
+
+            TextWrapping textWrapping = currentFormat.TextWrap != TextWrapping.Clip ? TextWrapping.Clip : TextWrapping.Wrap;
+
+            ApplyFormat(new CellFormat { TextWrap = textWrapping });
         }
 
         // Исправленные обработчики с корректными типами аргументов

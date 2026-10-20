@@ -88,7 +88,7 @@
                 </button>
             </div>
             <div class="hstack gap-1">
-                <button type="button" class="btn btn-sm btn-outline-dark" title="Очистить формат">
+                <button type="button" class="btn btn-sm btn-outline-dark" @onclick="ClearFormat" title="Очистить формат">
                     Очистить формат
                 </button>
             </div>
@@ -219,6 +219,12 @@
     // Заглушка: перенос текста пока не реализован.
     private void ToggleWrap()
     {
+        WorkbookService.ToggleWrap();
+    }
+
+    private void ClearFormat()
+    {
+        WorkbookService.ClearFormat();
     }
 
     private void ApplyHorizontalAlign(TextAlign align)
