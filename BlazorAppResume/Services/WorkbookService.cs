@@ -62,6 +62,16 @@ namespace BlazorAppResume.Services
             _activeSheet.Commands.EndCommandGroup();
         }
 
+        public void ApplyHorizontalAlign(TextAlign align)
+        {
+            ApplyFormat(new CellFormat { HorizontalTextAlign = align });
+        }
+
+        public void ApplyVerticalAlign(TextAlign align)
+        {
+            ApplyFormat(new CellFormat { VerticalTextAlign = align });
+        }
+
         public void ToggleBold()
         {
             var currentFormat = GetActiveFormat();

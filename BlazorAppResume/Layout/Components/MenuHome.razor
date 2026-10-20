@@ -51,27 +51,24 @@
     <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
         <div class="d-flex flex-column justify-content-between gap-3">
             <div class="hstack gap-2">
-                <button type="button" class="btn btn-sm btn-outline-dark" title="По верхнему краю">
+                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyVerticalAlign(TextAlign.Start)' title="По верхнему краю">
                     ⎺
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-dark" title="По центру">
+                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyVerticalAlign(TextAlign.Center)' title="По центру">
                     -
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-dark" title="По нижнему краю">
+                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyVerticalAlign(TextAlign.End)' title="По нижнему краю">
                     ⎽
                 </button>
             </div>
             <div class="hstack gap-4">
-                <button type="button" class="btn btn-sm btn-outline-dark" title="По ширине">
-                    []
-                </button>
-                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyHorizontalAlign("Start")' title="По левому краю">
+                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyHorizontalAlign(TextAlign.Start)' title="По левому краю">
                     [
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyHorizontalAlign("Center")' title="По центру">
+                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyHorizontalAlign(TextAlign.Center)' title="По центру">
                     |
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyHorizontalAlign("End")' title="По правому краю">
+                <button type="button" class="btn btn-sm btn-outline-dark" @onclick='() => ApplyHorizontalAlign(TextAlign.End)' title="По правому краю">
                     ]
                 </button>
             </div>
@@ -219,13 +216,19 @@
         WorkbookService.ToggleUnderline();
     }
 
-    // Заглушки: перенос и горизонтальное выравнивание пока не реализованы.
+    // Заглушка: перенос текста пока не реализован.
     private void ToggleWrap()
     {
     }
 
-    private void ApplyHorizontalAlign(string align)
+    private void ApplyHorizontalAlign(TextAlign align)
     {
+        WorkbookService.ApplyHorizontalAlign(align);
+    }
+
+    private void ApplyVerticalAlign(TextAlign align)
+    {
+        WorkbookService.ApplyVerticalAlign(align);
     }
 
     public void Dispose()
