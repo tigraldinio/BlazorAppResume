@@ -48,8 +48,6 @@ namespace BlazorAppResume.Services
             return _activeSheet.GetFormat(activeCell.row, activeCell.col);
         }
 
-        public bool IsSelectionEmpty => _activeSheet?.Selection.IsEmpty() ?? true;
-
         public void ApplyFormat(CellFormat format)
         {
             if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
@@ -62,16 +60,6 @@ namespace BlazorAppResume.Services
                 range.Format = format;
             }
             _activeSheet.Commands.EndCommandGroup();
-        }
-
-        public void ApplyHorizontalAlign(TextAlign align)
-        {
-            ApplyFormat(new CellFormat { HorizontalTextAlign = align });
-        }
-
-        public void ApplyVerticalAlign(TextAlign align)
-        {
-            ApplyFormat(new CellFormat { VerticalTextAlign = align });
         }
 
         public void ToggleBold()
@@ -93,18 +81,6 @@ namespace BlazorAppResume.Services
             var currentFormat = GetActiveFormat();
             var isUnderline = currentFormat.TextDecoration == "underline";
             ApplyFormat(new CellFormat { TextDecoration = isUnderline ? "none" : "underline" });
-        }
-
-        public void SetTextColor(string? color)
-        {
-            if (string.IsNullOrWhiteSpace(color)) return;
-            ApplyFormat(new CellFormat { ForegroundColor = color });
-        }
-
-        public void SetBackgroundColor(string? color)
-        {
-            if (string.IsNullOrWhiteSpace(color)) return;
-            ApplyFormat(new CellFormat { BackgroundColor = color });
         }
 
         // Исправленные обработчики с корректными типами аргументов

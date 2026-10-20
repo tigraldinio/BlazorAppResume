@@ -1,9 +1,7 @@
 ﻿@using BlazorAppResume.Services
 @using BlazorDatasheet.Core.Formats
-@using BlazorDatasheet.Core.Data
 @inject WorkbookService WorkbookService
 @implements IDisposable
-
 
 <div class="ribbon-scroll d-flex flex-nowrap align-items-stretch gap-2 px-2 pt-1 pb-0 h-100 overflow-x-auto overflow-y-hidden">
 
@@ -88,7 +86,7 @@
     <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
         <div class="d-flex flex-column align-items-center gap-2">
             <div class="hstack gap-1">
-                <button type="button" class="btn btn-sm btn-outline-dark" @onclick="ToggleWrap" title="Очистить формат">
+                <button type="button" class="btn btn-sm btn-outline-dark" @onclick="ToggleWrap" title="Перенос текста">
                     Перенос текста
                 </button>
             </div>
@@ -134,23 +132,6 @@
     // В BlazorDatasheet 0.15.0 у CellFormat нет свойства FontFamily, поэтому шрифт храним
     // в CSS-переменной ячейки, а в font-family её превращает правило .bds-sheet-cell в app.css.
     private const string FontFamilyVariable = "--cell-font-family";
-    private string currentFontSize = "11";
-    private string currentColor = "#000000";
-    private string? currentBgColor;
-    private bool isBold;
-    private bool isItalic;
-    private bool isUnderline;
-    private bool isWrapped;
-    private string currentHAlign = "Start";
-    private string currentVAlign = "Center";
-
-    private readonly string[] colors = new[]
-    {
-        "#000000", "#FFFFFF", "#FF0000", "#00FF00", "#0000FF",
-        "#FFFF00", "#FF00FF", "#00FFFF", "#808080", "#C0C0C0",
-        "#800000", "#008000", "#000080", "#808000", "#800080",
-        "#008080", "#FFA500", "#800080", "#A52A2A", "#FFC0CB"
-    };
 
     private bool IsSelectionEmpty => WorkbookService.ActiveSheet?.Selection.IsEmpty() ?? true;
 
@@ -188,32 +169,12 @@
             return;
         }
 
-        var format = WorkbookService.GetActiveFormat();
-
-        currentFontFamily = GetFontFamily(format);
-        //currentFontSize = format.FontSize > 0 ? format.FontSize.ToString("F0") : "11";
-        currentColor = format.ForegroundColor ?? "#000000";
-        currentBgColor = format.BackgroundColor;
-        isBold = format.FontWeight == "bold";
-        isItalic = format.FontStyle == "italic";
-        isUnderline = format.TextDecoration == "underline";
-        isWrapped = format.TextWrap == TextWrapping.Wrap;
-        currentHAlign = format.HorizontalTextAlign?.ToString() ?? "Start";
-        currentVAlign = format.VerticalTextAlign?.ToString() ?? "Center";
+        currentFontFamily = GetFontFamily(WorkbookService.GetActiveFormat());
     }
 
     private void ResetFormat()
     {
         currentFontFamily = "Arial";
-        currentFontSize = "11";
-        currentColor = "#000000";
-        currentBgColor = null;
-        isBold = false;
-        isItalic = false;
-        isUnderline = false;
-        isWrapped = false;
-        currentHAlign = "Start";
-        currentVAlign = "Center";
     }
 
     private void OnFontFamilyChanged(ChangeEventArgs e)
@@ -243,15 +204,6 @@
         return "Arial";
     }
 
-    private void OnFontSizeChanged(ChangeEventArgs e)
-    {
-        if (e.Value != null && double.TryParse(e.Value.ToString(), out var size))
-        {
-            currentFontSize = e.Value.ToString()!;
-            //WorkbookService.SetFontSize(size);
-        }
-    }
-
     private void ToggleBold()
     {
         WorkbookService.ToggleBold();
@@ -267,50 +219,14 @@
         WorkbookService.ToggleUnderline();
     }
 
+    // Заглушки: перенос и горизонтальное выравнивание пока не реализованы.
     private void ToggleWrap()
     {
-        //WorkbookService.ToggleWrap();
-    }
-
-    private void SetTextColor(string? color)
-    {
-        currentColor = color ?? "#000000";
-        WorkbookService.SetTextColor(currentColor);
-    }
-
-    private void SetBackgroundColor(string? color)
-    {
-        currentBgColor = color;
-        if (color != null)
-            WorkbookService.SetBackgroundColor(color);
-        else
-            WorkbookService.ApplyFormat(new CellFormat { BackgroundColor = null });
     }
 
     private void ApplyHorizontalAlign(string align)
     {
-        currentHAlign = align;
-        //WorkbookService.ApplyHorizontalAlign(align);
     }
-
-    private void ApplyVerticalAlign(string align)
-    {
-        currentVAlign = align;
-        //WorkbookService.ApplyVerticalAlign(align);
-    }
-
-    private string GetBoldClass() => isBold ? "active" : "";
-    private string GetItalicClass() => isItalic ? "active" : "";
-    private string GetUnderlineClass() => isUnderline ? "active" : "";
-    private string GetWrapClass() => isWrapped ? "active" : "";
-
-    private string GetAlignLeftClass() => currentHAlign == "Start" ? "active" : "";
-    private string GetAlignCenterClass() => currentHAlign == "Center" ? "active" : "";
-    private string GetAlignRightClass() => currentHAlign == "End" ? "active" : "";
-
-    private string GetAlignTopClass() => currentVAlign == "Start" ? "active" : "";
-    private string GetAlignMiddleClass() => currentVAlign == "Center" ? "active" : "";
-    private string GetAlignBottomClass() => currentVAlign == "End" ? "active" : "";
 
     public void Dispose()
     {
