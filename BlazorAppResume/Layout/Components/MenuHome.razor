@@ -105,10 +105,10 @@
         <div class="d-flex flex-column align-items-center gap-1">
             <div class="hstack gap-1">
                 <div class="hstack gap-2">
-                    <button type="button" class="btn btn-sm btn-outline-dark" title="Объеденить ячейки">
+                    <button type="button" class="btn btn-sm btn-outline-dark" @onclick="MergeCells" title="Объединить ячейки">
                         [  ]
                     </button>
-                    <button type="button" class="btn btn-sm btn-outline-dark" title="ПРазделить ячейки">
+                    <button type="button" class="btn btn-sm btn-outline-dark" @onclick="UnmergeCells" title="Разделить ячейки">
                         [][]
                     </button>
                 </div>
@@ -225,6 +225,16 @@
     private void ClearFormat()
     {
         WorkbookService.ClearFormat();
+    }
+
+    private void MergeCells()
+    {
+        WorkbookService.MergeCells();
+    }
+
+    private void UnmergeCells()
+    {
+        WorkbookService.UnmergeCells();
     }
 
     private void ApplyHorizontalAlign(TextAlign align)

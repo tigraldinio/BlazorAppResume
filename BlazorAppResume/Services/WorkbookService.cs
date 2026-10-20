@@ -72,6 +72,22 @@ namespace BlazorAppResume.Services
             ApplyFormat(new CellFormat { VerticalTextAlign = align });
         }
 
+        public void MergeCells()
+        {
+            if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
+                return;
+
+            _activeSheet.Cells.Merge(_activeSheet.Selection.Regions);
+        }
+
+        public void UnmergeCells()
+        {
+            if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
+                return;
+
+            _activeSheet.Cells.UnMerge(_activeSheet.Selection.Regions);
+        }
+
         public void ClearFormat()
         {
             if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
