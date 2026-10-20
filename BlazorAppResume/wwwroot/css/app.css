@@ -72,3 +72,9 @@
     .ribbon-scroll::-webkit-scrollbar {
         display: none;
     }
+
+/* Шрифт ячейки из ленты (MenuHome): формат кладёт имя шрифта в --cell-font-family,
+   а здесь переменная превращается в font-family. Без переменной наследуем шрифт листа. */
+.bds-sheet-cell {
+    font-family: var(--cell-font-family, inherit);
+}

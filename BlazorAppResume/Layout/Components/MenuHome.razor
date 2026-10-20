@@ -130,6 +130,10 @@
 
 @code {
     private string currentFontFamily = "Arial";
+
+    // В BlazorDatasheet 0.15.0 у CellFormat нет свойства FontFamily, поэтому шрифт храним
+    // в CSS-переменной ячейки, а в font-family её превращает правило .bds-sheet-cell в app.css.
+    private const string FontFamilyVariable = "--cell-font-family";
     private string currentFontSize = "11";
     private string currentColor = "#000000";
     private string? currentBgColor;
@@ -186,7 +190,7 @@
 
         var format = WorkbookService.GetActiveFormat();
 
-        //currentFontFamily = format.FontFamily ?? "Arial";
+        currentFontFamily = GetFontFamily(format);
         //currentFontSize = format.FontSize > 0 ? format.FontSize.ToString("F0") : "11";
         currentColor = format.ForegroundColor ?? "#000000";
         currentBgColor = format.BackgroundColor;
@@ -214,16 +218,29 @@
 
     private void OnFontFamilyChanged(ChangeEventArgs e)
     {
-        if (e.Value != null)
+        if (e.Value == null)
+            return;
+
+        currentFontFamily = e.Value.ToString()!;
+
+        // Передаём имя шрифта CSS-переменной: CellFormat.FontFamily не существует.
+        WorkbookService.ApplyFormat(new CellFormat
         {
-            currentFontFamily = e.Value.ToString()!;
-            var format = WorkbookService.GetActiveFormat();
+            CssVariables = new Dictionary<string, string>
+            {
+                [FontFamilyVariable] = $"'{currentFontFamily}'"
+            }
+        });
+    }
 
-            format.FontStyle = currentFontFamily;
+    private static string GetFontFamily(CellFormat format)
+    {
+        if (format.CssVariables != null &&
+            format.CssVariables.TryGetValue(FontFamilyVariable, out var value) &&
+            !string.IsNullOrWhiteSpace(value))
+            return value.Trim('\'', '"');
 
-            WorkbookService.ApplyFormat(format);
-            //SetFontFamily(currentFontFamily);
-        }
+        return "Arial";
     }
 
     private void OnFontSizeChanged(ChangeEventArgs e)
