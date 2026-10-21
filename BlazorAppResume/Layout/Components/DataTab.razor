@@ -1,0 +1,82 @@
+﻿@using System.Text.Json
+@using BlazorAppResume.Services
+@using BlazorDatasheet.Core.Serialization.Json
+
+@inject WorkbookService WorkbookService
+@inject IJSRuntime JSRuntime
+
+<div class="ribbon-scroll d-flex flex-nowrap align-items-stretch gap-2 px-2 pt-1 pb-0 h-100 overflow-x-auto overflow-y-hidden">
+    <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
+        <div class="d-flex flex-column justify-content-between gap-3">
+            <button type="button" class="btn btn-link text-success text-decoration-none p-1"
+                    title="@(showToast ? "JSON скопирован" : "Экспорт")"
+                    aria-label="Экспорт"
+                    @onclick="Export">
+                @(showToast ? "✅" : "↑")
+            </button>
+        </div>
+        <div class="text-center text-secondary small lh-1 m-1">
+            Экспорт
+        </div>
+    </div>
+
+    <div class="vr h-100 mx-1"></div>
+</div>
+
+
+@code {
+    private bool showToast;
+
+    private async Task Export()
+    {
+        if (showToast || WorkbookService.ActiveSheet == null)
+            return;
+
+        try
+        {
+            var serializer = new SheetJsonSerializer();
+            var json = serializer.Serialize(WorkbookService.ActiveSheet.Workbook, writeIndented: true);
+            var jsonLiteral = JsonSerializer.Serialize(json);
+
+            var copied = await JSRuntime.InvokeAsync<bool>("eval", BuildCopyScript(jsonLiteral));
+            if (!copied)
+            {
+                Console.WriteLine("Ошибка экспорта: не удалось скопировать JSON.");
+                return;
+            }
+
+            showToast = true;
+            StateHasChanged();
+
+            await Task.Delay(3000);
+            showToast = false;
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка экспорта: {ex.Message}");
+        }
+    }
+
+    private static string BuildCopyScript(string jsonLiteral) => $$"""
+        (async () => {
+            const text = {{jsonLiteral}};
+            window.focus();
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch {
+                const area = document.createElement('textarea');
+                area.value = text;
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.focus();
+                area.select();
+                const ok = document.execCommand('copy');
+                area.remove();
+                return ok;
+            }
+        })()
+        """;
+}

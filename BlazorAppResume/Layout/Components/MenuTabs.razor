@@ -12,11 +12,19 @@
             </button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link p-1 text-black-50 opacity-50"
+            <!--<button class="nav-link p-1 text-black-50 opacity-50"
                     type="button"
                     role="tab"
                     aria-selected="false"
                     disabled>
+                Данные
+            </button>
+            -->
+            <button class="nav-link p-1 @(IsActiveTab("data") ? "active" : "text-muted")"
+                    type="button"
+                    role="tab"
+                    aria-selected="@IsActiveTab("data").ToString().ToLower()"
+                    @onclick='() => SelectTab("data")'>
                 Данные
             </button>
         </li>
@@ -36,13 +44,19 @@
     @if (activeTab == "home")
     {
         <div class="tab-pane fade show active h-100" role="tabpanel" tabindex="0">
-            <MenuHome />
+            <MenuHomeTab />
+        </div>
+    }
+    else if (activeTab == "data")
+    {
+        <div class="tab-pane fade show active h-100" role="tabpanel" tabindex="0">
+            <DataTab />
         </div>
     }
     else if (activeTab == "about")
     {
         <div class="tab-pane fade show active h-100" role="tabpanel" tabindex="0">
-            <About />
+            <AboutTab />
         </div>
     }
 </div>

@@ -3,9 +3,11 @@
 @using BlazorAppResume.Services
 @using BlazorDatasheet
 @using BlazorDatasheet.Core.Data
+@using BlazorDatasheet.Core.Serialization.Json
 @using BlazorDatasheet.Menu
 
 @inject WorkbookService WorkbookService
+@inject HttpClient Http
 @implements IDisposable
 
 <PageTitle>Резюме</PageTitle>
@@ -14,7 +16,7 @@
 
 @code {
 
-    private Sheet sheet;
+    private Sheet sheet = null!;
     private Datasheet sheetComponent = null!;
 
     private SheetMenuOptions customMenuOptions =
@@ -23,10 +25,13 @@
             HeaderMenuEnabled = false
         };
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        sheet = new Sheet(100, 30);
+        // Profile.json — лист, сохранённый через SheetJsonSerializer.
+        var json = await Http.GetStringAsync("sample-data/Profile.json");
+        var workbook = new SheetJsonDeserializer().Deserialize(json);
 
+        sheet = workbook.Sheets.First();
         WorkbookService.ActiveSheet = sheet;
     }
 
