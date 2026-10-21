@@ -1,8 +1,8 @@
 ﻿<div class="ribbon-scroll d-flex flex-nowrap align-items-stretch gap-2 px-2 pt-1 pb-0 h-100 overflow-x-auto overflow-y-hidden">
     <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
         <div class="d-flex flex-column justify-content-between gap-3">
-            <button type="button" class="btn btn-link" @onclick="">
-                <svg class="help-card-icon" viewBox="0 0 24 24" fill="none" stroke="#2f75b5" stroke-width="1.5" aria-hidden="true">
+            <button type="button" class="btn btn-link text-success text-decoration-none p-1" title="Справка" aria-label="Справка" @onclick="ShowHelp">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2f75b5" stroke-width="1.5" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M9.6 9.3a2.6 2.6 0 1 1 4.05 2.23c-.83.63-1.65 1.16-1.65 2.27" stroke-linecap="round" />
                     <circle cx="12" cy="17" r="1" fill="#2f75b5" stroke="none" />
@@ -17,6 +17,31 @@
     <div class="vr h-100 mx-1"></div>
 </div>
 
-@code {
+@if (showHelp)
+{
+    <div class="modal show d-block" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="helpTitle" @onclick="CloseHelp">
+        <div class="modal-dialog modal-dialog-centered" @onclick:stopPropagation>
+            <div class="modal-content border border-2 border-success">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-success fw-bold" id="helpTitle">Справка</h5>
+                    <button type="button" class="btn-close" aria-label="Закрыть" @onclick="CloseHelp"></button>
+                </div>
+                <div class="modal-body">
+                    Небольшое резюме сделанное с стиле Excel для привлечения внимания. Использовался компонент BlazorDatasheet и вейкбкодинг в рамках исследовательской работы.
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-success px-4" @onclick="CloseHelp">ОК</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop show"></div>
+}
 
+@code {
+    private bool showHelp;
+
+    private void ShowHelp() => showHelp = true;
+
+    private void CloseHelp() => showHelp = false;
 }
