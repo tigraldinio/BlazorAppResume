@@ -1,7 +1,51 @@
 ﻿@page "/"
 
-<PageTitle>Home</PageTitle>
+@using BlazorAppResume.Services
+@using BlazorDatasheet
+@using BlazorDatasheet.Core.Data
+@using BlazorDatasheet.Menu
 
-<h1>Hello, world!</h1>
+@inject WorkbookService WorkbookService
+@implements IDisposable
 
-Welcome to your new app.
+<PageTitle>Резюме</PageTitle>
+
+<Datasheet @ref="sheetComponent" Sheet="sheet" MenuOptions="customMenuOptions" />
+
+@code {
+
+    private Sheet sheet;
+    private Datasheet sheetComponent = null!;
+
+    private SheetMenuOptions customMenuOptions =
+        new SheetMenuOptions
+        {
+            HeaderMenuEnabled = false
+        };
+
+    protected override void OnInitialized()
+    {
+        sheet = new Sheet(100, 30);
+
+        WorkbookService.ActiveSheet = sheet;
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+            WorkbookService.SheetComponent = sheetComponent;
+    }
+
+    public void Dispose()
+    {
+        if (WorkbookService.SheetComponent == sheetComponent)
+        {
+            WorkbookService.SheetComponent = null;
+        }
+
+        if (WorkbookService.ActiveSheet == sheet)
+        {
+            WorkbookService.ActiveSheet = null;
+        }
+    }
+}
