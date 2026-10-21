@@ -11,7 +11,6 @@
                 <select class="form-select form-select-sm"
                         value="@currentFontFamily"
                         @onchange="OnFontFamilyChanged"
-                        disabled="@IsSelectionEmpty"
                         title="Шрифт">
                     <option value="Arial">Arial</option>
                     <option value="Calibri">Calibri</option>
@@ -29,7 +28,7 @@
                     <option value="Verdana">Verdana</option>
                 </select>
             </div>
-            <div class="hstack gap-3">
+            <div class="hstack gap-4">
                 <button type="button" class="btn btn-sm btn-outline-dark fw-bold" @onclick="ToggleBold">
                     Ж
                 </button>
@@ -39,6 +38,28 @@
                 <button type="button" class="btn btn-sm btn-outline-dark text-decoration-underline" @onclick="ToggleUnderline">
                     Ч
                 </button>
+
+                <select class="form-select form-select-sm"
+                        value="@currentFontSize"
+                        @onchange="OnFontSizeChanged"
+                        title="Размер шрифта">
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="14">14</option>
+                    <option value="16">16</option>
+                    <option value="18">18</option>
+                    <option value="20">20</option>
+                    <option value="22">22</option>
+                    <option value="24">24</option>
+                    <option value="26">26</option>
+                    <option value="28">28</option>
+                    <option value="36">36</option>
+                    <option value="48">48</option>
+                    <option value="72">72</option>
+                </select>
             </div>
         </div>
         <div class="text-center text-secondary small lh-1 mt-1">
@@ -124,14 +145,19 @@
 </div>
 
 @code {
+    private const int DefaultFontSize = 12;
+
     private string currentFontFamily = "Arial";
+    private int currentFontSize = DefaultFontSize;
 
-    // В BlazorDatasheet 0.15.0 у CellFormat нет свойства FontFamily, поэтому шрифт храним
-    // в CSS-переменной ячейки, а в font-family её превращает правило .bds-sheet-cell в app.css.
+    // В BlazorDatasheet 0.15.0 у CellFormat нет FontFamily/FontSize, поэтому шрифт и размер
+    // храним в CSS-переменных ячейки, а в font-family/font-size их превращает правило
+    // .bds-sheet-cell в app.css.
     private const string FontFamilyVariable = "--cell-font-family";
+    private const string FontSizeVariable = "--cell-font-size";
 
-    private bool IsSelectionEmpty => WorkbookService.ActiveSheet?.Selection.IsEmpty() ?? true;
-
+    /*private bool IsSelectionEmpty => WorkbookService.ActiveSheet?.Selection.IsEmpty() ?? true;*/
+      
     protected override void OnInitialized()
     {
         WorkbookService.OnActiveSheetChanged += HandleActiveSheetChanged;
@@ -160,18 +186,21 @@
 
     private void UpdateCurrentFormat()
     {
-        if (WorkbookService.ActiveSheet == null || IsSelectionEmpty)
+        if (WorkbookService.ActiveSheet == null || (WorkbookService.ActiveSheet?.Selection.IsEmpty() ?? true))
         {
             ResetFormat();
             return;
         }
 
-        currentFontFamily = GetFontFamily(WorkbookService.GetActiveFormat());
+        var format = WorkbookService.GetActiveFormat();
+        currentFontFamily = GetFontFamily(format);
+        currentFontSize = GetFontSize(format);
     }
 
     private void ResetFormat()
     {
         currentFontFamily = "Arial";
+        currentFontSize = DefaultFontSize;
     }
 
     private void OnFontFamilyChanged(ChangeEventArgs e)
@@ -182,13 +211,20 @@
         currentFontFamily = e.Value.ToString()!;
 
         // Передаём имя шрифта CSS-переменной: CellFormat.FontFamily не существует.
-        WorkbookService.ApplyFormat(new CellFormat
-        {
-            CssVariables = new Dictionary<string, string>
-            {
-                [FontFamilyVariable] = $"'{currentFontFamily}'"
-            }
-        });
+        ApplyCssVariable(FontFamilyVariable, $"'{currentFontFamily}'");
+    }
+
+    // CellFormat.CssVariables при слиянии заменяется целиком, поэтому новую переменную
+    // добавляем к тем, что уже стоят на ячейке (иначе смена размера сбросит шрифт и наоборот).
+    private void ApplyCssVariable(string name, string value)
+    {
+        var variables = WorkbookService.GetActiveFormat().CssVariables is { } existing
+            ? new Dictionary<string, string>(existing)
+            : new Dictionary<string, string>();
+
+        variables[name] = value;
+
+        WorkbookService.ApplyFormat(new CellFormat { CssVariables = variables });
     }
 
     private static string GetFontFamily(CellFormat format)
@@ -199,6 +235,16 @@
             return value.Trim('\'', '"');
 
         return "Arial";
+    }
+
+    private static int GetFontSize(CellFormat format)
+    {
+        if (format.CssVariables != null &&
+            format.CssVariables.TryGetValue(FontSizeVariable, out var value) &&
+            int.TryParse(value.TrimEnd('p', 'x'), out var size))
+            return size;
+
+        return DefaultFontSize;
     }
 
     private void ToggleBold()
@@ -216,7 +262,15 @@
         WorkbookService.ToggleUnderline();
     }
 
-    // Заглушка: перенос текста пока не реализован.
+    private void OnFontSizeChanged(ChangeEventArgs e)
+    {
+        if (e.Value == null || !int.TryParse(e.Value.ToString(), out var size))
+            return;
+
+        currentFontSize = size;
+        ApplyCssVariable(FontSizeVariable, $"{size}px");
+    }
+
     private void ToggleWrap()
     {
         WorkbookService.ToggleWrap();

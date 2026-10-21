@@ -1,13 +1,21 @@
-﻿using BlazorDatasheet.Core.Data;
+﻿using BlazorDatasheet;
+using BlazorDatasheet.Core.Data;
 using BlazorDatasheet.Core.Events;
+using BlazorDatasheet.Core.Events.Edit;
 using BlazorDatasheet.Core.Events.Visual;
 using BlazorDatasheet.Core.Formats;
+using BlazorDatasheet.DataStructures.Geometry;
+using BlazorDatasheet.Render;
 
 namespace BlazorAppResume.Services
 {
     public class WorkbookService
     {
         private Sheet? _activeSheet;
+
+        // Ссылка на компонент нужна для автоподбора высоты строк: измеряет содержимое
+        // он сам (AutofitLayer), а не модель листа.
+        public Datasheet? SheetComponent { get; set; }
 
         public event Action? OnActiveSheetChanged;
         public event Action? OnSelectionChanged;
@@ -24,6 +32,7 @@ namespace BlazorAppResume.Services
                     {
                         _activeSheet.Selection.SelectionChanged -= OnSelectionChangedInternal;
                         _activeSheet.Cells.FormatChanged -= OnFormatChangedInternal;
+                        _activeSheet.Editor.EditAccepted -= OnEditAcceptedInternal;
                     }
 
                     _activeSheet = value;
@@ -32,6 +41,7 @@ namespace BlazorAppResume.Services
                     {
                         _activeSheet.Selection.SelectionChanged += OnSelectionChangedInternal;
                         _activeSheet.Cells.FormatChanged += OnFormatChangedInternal;
+                        _activeSheet.Editor.EditAccepted += OnEditAcceptedInternal;
                     }
 
                     OnActiveSheetChanged?.Invoke();
@@ -60,6 +70,8 @@ namespace BlazorAppResume.Services
                 range.Format = format;
             }
             _activeSheet.Commands.EndCommandGroup();
+
+            AutoFitRows();
         }
 
         public void ApplyHorizontalAlign(TextAlign align)
@@ -113,6 +125,8 @@ namespace BlazorAppResume.Services
                 
             }
             _activeSheet.Commands.EndCommandGroup();
+
+            AutoFitRows();
         }
 
         public void ToggleBold()
@@ -145,6 +159,30 @@ namespace BlazorAppResume.Services
             ApplyFormat(new CellFormat { TextWrap = textWrapping });
         }
 
+        // Excel-поведение: после смены шрифта/размера/переноса подгоняем высоту строк
+        // под содержимое (и вверх, и вниз). Ширину берём по всему листу, иначе строка
+        // сожмётся по выбранной ячейке и обрежет текст в соседней.
+        private void AutoFitRows()
+        {
+            if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
+                return;
+
+            AutoFitRows(
+                _activeSheet.Selection.Regions.Min(r => r.Top),
+                _activeSheet.Selection.Regions.Max(r => r.Bottom));
+        }
+
+        private void AutoFitRows(int top, int bottom)
+        {
+            if (SheetComponent == null || _activeSheet == null)
+                return;
+
+            SheetComponent.AutoFitRegion(
+                new Region(top, bottom, 0, _activeSheet.NumCols - 1),
+                Axis.Row,
+                AutofitMethod.ExpandOrContract);
+        }
+
         // Исправленные обработчики с корректными типами аргументов
         private void OnSelectionChangedInternal(object? sender, SelectionChangedEventArgs e)
         {
@@ -154,6 +192,12 @@ namespace BlazorAppResume.Services
         private void OnFormatChangedInternal(object? sender, FormatChangedEventArgs e)
         {
             OnFormatChanged?.Invoke();
+        }
+
+        // Ввод текста в ячейку тоже подгоняет высоту её строки (в Excel так работает перенос).
+        private void OnEditAcceptedInternal(object? sender, EditAcceptedEventArgs e)
+        {
+            AutoFitRows(e.Row, e.Row);
         }
     }
 }
