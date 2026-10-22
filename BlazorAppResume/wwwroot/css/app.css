@@ -81,6 +81,13 @@
     scrollbar-color: var(--bs-secondary) var(--bs-secondary-bg);
 }
 
+/* A 1px divider is a flex item; without this it shrinks to zero when the
+   ribbon overflows and the dividers disappear on narrow screens. */
+.ribbon-scroll .vr {
+    flex-shrink: 0;
+    opacity: 0.4;
+}
+
     .ribbon-scroll::-webkit-scrollbar {
         height: 0.5rem;
     }
