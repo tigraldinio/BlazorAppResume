@@ -73,6 +73,19 @@
         display: none;
     }
 
+/* Компактная лента: стандартные btn-sm/form-select-sm слишком высокие для
+   фиксированной высоты вкладки. Уменьшаем только элементы внутри ленты. */
+.ribbon-scroll .btn-sm {
+    padding: 0.125rem 0.375rem;
+    font-size: 0.75rem;
+}
+
+.ribbon-scroll .form-select-sm {
+    min-height: 1.5rem;
+    padding: 0.125rem 1.5rem 0.125rem 0.375rem;
+    font-size: 0.75rem;
+}
+
 /* Шрифт и размер ячейки из ленты (MenuHome): формат кладёт их в --cell-font-family
    и --cell-font-size, а здесь переменные превращаются в font-family/font-size.
    Без переменной наследуем шрифт и размер листа. */
