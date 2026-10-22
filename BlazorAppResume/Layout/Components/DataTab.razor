@@ -30,7 +30,9 @@
     private async Task Export()
     {
         if (showToast || WorkbookService.ActiveSheet == null)
+        {
             return;
+        }
 
         try
         {
@@ -38,18 +40,15 @@
             var json = serializer.Serialize(WorkbookService.ActiveSheet.Workbook, writeIndented: true);
             var jsonLiteral = JsonSerializer.Serialize(json);
 
-            var copied = await JSRuntime.InvokeAsync<bool>("eval", BuildCopyScript(jsonLiteral));
-            if (!copied)
-            {
-                Console.WriteLine("Ошибка экспорта: не удалось скопировать JSON.");
-                return;
-            }
+            await JSRuntime.InvokeVoidAsync("eval", $"window.focus(); navigator.clipboard.writeText('{jsonLiteral}');");
 
             showToast = true;
+
             StateHasChanged();
 
             await Task.Delay(3000);
             showToast = false;
+
             StateHasChanged();
         }
         catch (Exception ex)
@@ -57,7 +56,7 @@
             Console.WriteLine($"Ошибка экспорта: {ex.Message}");
         }
     }
-
+    /*
     private static string BuildCopyScript(string jsonLiteral) => $$"""
         (async () => {
             const text = {{jsonLiteral}};
@@ -79,4 +78,5 @@
             }
         })()
         """;
+    */
 }
