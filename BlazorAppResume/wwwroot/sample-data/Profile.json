@@ -1,6 +1,53 @@
 {
   "Formats": [
     {
+      "BackgroundColor": "#212529",
+      "ForegroundColor": "#ffffff",
+      "FontWeight": "bold",
+      "HorizontalTextAlign": 1,
+      "VerticalTextAlign": 1,
+      "CssVariables": {
+        "--cell-font-size": "18px"
+      }
+    },
+    {
+      "BackgroundColor": "#198754",
+      "ForegroundColor": "#f8f9fa",
+      "FontWeight": "bold",
+      "FontStyle": "italic",
+      "VerticalTextAlign": 1,
+      "CssVariables": {
+        "--cell-font-size": "16px"
+      }
+    },
+    {
+      "VerticalTextAlign": 1,
+      "CssVariables": {
+        "--cell-font-size": "14px"
+      }
+    },
+    {
+      "VerticalTextAlign": 1,
+      "CssVariables": {
+        "--cell-font-size": "14px"
+      },
+      "ForegroundColor": "#212529",
+      "BackgroundColor": "#ffffff"
+    },
+    {
+      "CssVariables": {
+        "--cell-font-size": "14px"
+      }
+    },
+    {
+      "TextWrap": 1,
+      "VerticalTextAlign": 1,
+      "CssVariables": {
+        "--cell-font-size": "14px"
+      }
+    },
+    {
+      "HorizontalTextAlign": 1,
       "VerticalTextAlign": 1,
       "CssVariables": {
         "--cell-font-size": "14px"
@@ -11,46 +58,8 @@
       "VerticalTextAlign": 0,
       "CssVariables": {
         "--cell-font-size": "14px"
-      }
-    },
-    {
-      "TextWrap": 1,
-      "VerticalTextAlign": 1,
-      "CssVariables": {
-        "--cell-font-size": "14px"
-      }
-    },
-    {
-      "BackgroundColor": "#198754",
-      "ForegroundColor": "#ffffff",
-      "FontWeight": "bold",
-      "HorizontalTextAlign": 1,
-      "VerticalTextAlign": 1,
-      "CssVariables": {
-        "--cell-font-size": "18px"
-      }
-    },
-    {
-      "HorizontalTextAlign": 1,
-      "VerticalTextAlign": 1,
-      "CssVariables": {
-        "--cell-font-size": "14px"
-      }
-    },
-    {
-      "BackgroundColor": "#6c757d",
-      "ForegroundColor": "#f8f9fa",
-      "FontWeight": "bold",
-      "FontStyle": "italic",
-      "VerticalTextAlign": 1,
-      "CssVariables": {
-        "--cell-font-size": "16px"
-      }
-    },
-    {
-      "CssVariables": {
-        "--cell-font-size": "14px"
-      }
+      },
+      "BackgroundColor": "#ffc107"
     }
   ],
   "Sheets": [
@@ -89,7 +98,7 @@
               "Data": "\u0424\u0418\u041E:"
             },
             {
-              "Col": 1,
+              "Col": 3,
               "Type": 8,
               "Data": "\u0418\u0432\u0430\u043D\u043E\u0432 \u0410\u043B\u0435\u043A\u0441\u0430\u043D\u0434\u0440 \u0412\u0438\u043A\u0442\u043E\u0440\u043E\u0432\u0438\u0447"
             }
@@ -105,7 +114,7 @@
               "Data": "\u0412\u043E\u0437\u0440\u0430\u0441\u0442:"
             },
             {
-              "Col": 1,
+              "Col": 3,
               "Type": 8,
               "Data": "32 \u0433\u043E\u0434\u0430"
             }
@@ -121,7 +130,7 @@
               "Data": "\u041F\u0440\u043E\u0436\u0438\u0432\u0430\u0435\u0442:"
             },
             {
-              "Col": 1,
+              "Col": 3,
               "Type": 8,
               "Data": "\u0412\u043E\u043B\u043E\u0433\u0434\u0430"
             }
@@ -137,7 +146,7 @@
               "Data": "\u0413\u043E\u0442\u043E\u0432 \u043A \u0443\u0434\u0430\u043B\u0451\u043D\u043A\u0435"
             },
             {
-              "Col": 1,
+              "Col": 3,
               "Type": 8,
               "Data": "\u0414\u0430"
             }
@@ -319,80 +328,88 @@
       ],
       "CellFormats": [
         {
-          "RegionString": "A3:B6",
-          "Value": 0
-        },
-        {
-          "RegionString": "A9:H9",
-          "Value": 1
-        },
-        {
-          "RegionString": "A12",
-          "Value": 2
-        },
-        {
-          "RegionString": "B12:E12",
-          "Value": 2
-        },
-        {
-          "RegionString": "F12:G12",
-          "Value": 2
-        },
-        {
           "RegionString": "A1:H1",
-          "Value": 3
-        },
-        {
-          "RegionString": "H12",
-          "Value": 4
-        },
-        {
-          "RegionString": "A13",
-          "Value": 2
-        },
-        {
-          "RegionString": "F13:G13",
-          "Value": 2
-        },
-        {
-          "RegionString": "H13",
-          "Value": 4
+          "Value": 0
         },
         {
           "RegionString": "A2:H2",
-          "Value": 5
+          "Value": 1
         },
         {
-          "RegionString": "A16:B17",
-          "Value": 0
-        },
-        {
-          "RegionString": "C16:E16",
-          "Value": 6
-        },
-        {
-          "RegionString": "F16:H16",
+          "RegionString": "B3:B6",
           "Value": 2
         },
         {
-          "RegionString": "C17:H17",
-          "Value": 6
+          "RegionString": "A3:A6",
+          "Value": 3
         },
         {
-          "RegionString": "A8:H8",
-          "Value": 5
+          "RegionString": "D3:H6",
+          "Value": 4
         },
         {
           "RegionString": "A11:H11",
+          "Value": 1
+        },
+        {
+          "RegionString": "B12:E12",
           "Value": 5
         },
         {
-          "RegionString": "A15:H15",
+          "RegionString": "F12:G12",
+          "Value": 5
+        },
+        {
+          "RegionString": "H12",
+          "Value": 6
+        },
+        {
+          "RegionString": "A13",
+          "Value": 5
+        },
+        {
+          "RegionString": "F13:G13",
+          "Value": 5
+        },
+        {
+          "RegionString": "H13",
+          "Value": 6
+        },
+        {
+          "RegionString": "A9:H9",
+          "Value": 7
+        },
+        {
+          "RegionString": "A12",
           "Value": 5
         },
         {
           "RegionString": "B13:E13",
+          "Value": 5
+        },
+        {
+          "RegionString": "C16:E16",
+          "Value": 4
+        },
+        {
+          "RegionString": "F16:H16",
+          "Value": 5
+        },
+        {
+          "RegionString": "A8:H8",
+          "Value": 1
+        },
+        {
+          "RegionString": "A15:H15",
+          "Value": 1
+        },
+        {
+          "RegionString": "A16:B17",
           "Value": 2
+        },
+        {
+          "RegionString": "C17:H17",
+          "Value": 4
         }
       ],
       "Merges": [
@@ -405,11 +422,27 @@
           "Value": true
         },
         {
-          "RegionString": "A8:H8",
+          "RegionString": "A3:C3",
           "Value": true
         },
         {
-          "RegionString": "A9:H9",
+          "RegionString": "D3:H3",
+          "Value": true
+        },
+        {
+          "RegionString": "A4:C4",
+          "Value": true
+        },
+        {
+          "RegionString": "D4:H4",
+          "Value": true
+        },
+        {
+          "RegionString": "A5:C5",
+          "Value": true
+        },
+        {
+          "RegionString": "A6:C6",
           "Value": true
         },
         {
@@ -438,6 +471,22 @@
         },
         {
           "RegionString": "F16:H16",
+          "Value": true
+        },
+        {
+          "RegionString": "A8:H8",
+          "Value": true
+        },
+        {
+          "RegionString": "A9:H9",
+          "Value": true
+        },
+        {
+          "RegionString": "D5:H5",
+          "Value": true
+        },
+        {
+          "RegionString": "D6:H6",
           "Value": true
         }
       ],

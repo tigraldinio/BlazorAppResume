@@ -6,24 +6,22 @@
 @inject WorkbookService WorkbookService
 @implements IDisposable
 
-<div class="hstack gap-3 px-2 py-1">
-    <div style="width: 80px;">
+<div class="d-flex align-items-center gap-2 px-2 py-1">
+    <div class="flex-shrink-0" style="width: 80px;">
         <input class="form-control form-control-sm" type="text" value="@SelectedRangeValue" readonly>
     </div>
     <div class="vr"></div>
 
-    <div class="input-group">
-        <span class="input-group-text fst-italic">fx</span>
-        <textarea class="form-control form-control-sm"
-                  name="formula"
-                  rows="1"
-                  @bind-value:get="@_currentValue"
-                  @bind-value:set="InputValueChanged"
-                  @bind-value:event="oninput"
-                  @onfocus="OnFocusTextBox"
-                  @onkeydown="HandleKeyDown">
-        </textarea>
-    </div>
+    <div class="d-flex align-items-center fst-italic text-secondary bg-light border rounded px-2 flex-shrink-0 align-self-stretch">fx</div>
+    <textarea class="form-control form-control-sm flex-grow-1"
+              name="formula"
+              rows="1"
+              @bind-value:get="@_currentValue"
+              @bind-value:set="InputValueChanged"
+              @bind-value:event="oninput"
+              @onfocus="OnFocusTextBox"
+              @onkeydown="HandleKeyDown">
+    </textarea>
 </div>
 @code {
     private Sheet? currentSheet;
