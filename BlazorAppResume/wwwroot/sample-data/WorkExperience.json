@@ -1,0 +1,1222 @@
+{
+  "Formats": [
+    {
+      "BackgroundColor": "#198754",
+      "ForegroundColor": "#ffffff"
+    },
+    {
+      "BackgroundColor": "#198754"
+    },
+    {
+      "TextWrap": 1,
+      "VerticalTextAlign": 0,
+      "CssVariables": {
+        "--cell-font-size": "12px"
+      },
+      "BackgroundColor": "#198754",
+      "ForegroundColor": "#ffffff",
+      "FontWeight": "bold"
+    },
+    {
+      "TextWrap": 0,
+      "VerticalTextAlign": null,
+      "CssVariables": null,
+      "ForegroundColor": "#ffffff",
+      "BackgroundColor": null,
+      "FontWeight": null,
+      "FontStyle": null,
+      "TextDecoration": null,
+      "HorizontalTextAlign": null
+    },
+    {
+      "TextWrap": 0,
+      "VerticalTextAlign": null,
+      "CssVariables": null,
+      "BackgroundColor": null,
+      "FontWeight": "bold",
+      "FontStyle": null,
+      "TextDecoration": null,
+      "HorizontalTextAlign": null,
+      "ForegroundColor": null
+    },
+    {
+      "TextWrap": 0,
+      "VerticalTextAlign": null,
+      "CssVariables": null,
+      "ForegroundColor": "#ffffff",
+      "BackgroundColor": "#ffffff",
+      "FontWeight": null,
+      "FontStyle": null,
+      "TextDecoration": null,
+      "HorizontalTextAlign": null
+    },
+    {
+      "TextWrap": 1,
+      "VerticalTextAlign": 0,
+      "CssVariables": {
+        "--cell-font-size": "14px"
+      },
+      "ForegroundColor": "#ffffff"
+    },
+    {
+      "TextWrap": 0,
+      "VerticalTextAlign": 0,
+      "CssVariables": {
+        "--cell-font-size": "12px"
+      },
+      "FontWeight": "bold"
+    },
+    {
+      "TextWrap": 0,
+      "VerticalTextAlign": 0,
+      "CssVariables": {
+        "--cell-font-size": "12px"
+      },
+      "BackgroundColor": "#198754",
+      "FontWeight": "bold",
+      "ForegroundColor": "#ffffff"
+    }
+  ],
+  "Sheets": [
+    {
+      "Name": "WorkExperience",
+      "Rows": [
+        {
+          "Row": 0,
+          "Height": 39,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "\u042E\u043D\u0438\u0442-\u0422"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041C\u043E\u0441\u043A\u0432\u0430"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0434\u0443\u0449\u0438\u0439 \u0438\u043D\u0436\u0435\u043D\u0435\u0440-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "\u041F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u0430 \u0440\u0430\u0441\u043F\u0440\u0435\u0434\u0435\u043B\u0451\u043D\u043D\u043E\u0439 \u043A\u043B\u0438\u0435\u043D\u0442-\u0441\u0435\u0440\u0432\u0435\u0440\u043D\u043E\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u044B \u0434\u043B\u044F \u0440\u0430\u0431\u043E\u0442\u044B \u0441\u043E \u0441\u0442\u0440\u0430\u0445\u043E\u0432\u044B\u043C\u0438 \u043F\u0440\u043E\u0434\u0443\u043A\u0442\u0430\u043C\u0438:"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "C#, ASP.NET, .NET Framework, WPF"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0424\u0435\u0432\u0440\u0430\u043B\u044C 2022 - \u0410\u0432\u0433\u0443\u0441\u0442 2026"
+            }
+          ],
+          "FormatIndex": 0
+        },
+        {
+          "Row": 1,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "\u042E\u043D\u0438\u0442-\u0422"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041C\u043E\u0441\u043A\u0432\u0430"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0434\u0443\u0449\u0438\u0439 \u0438\u043D\u0436\u0435\u043D\u0435\u0440-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u0438\u0441\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435 \u043E\u0448\u0438\u0431\u043E\u043A \u0440\u0430\u0431\u043E\u0442\u044B \u0432 \u041F\u041E;"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "C#, ASP.NET, .NET Framework, WPF"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0424\u0435\u0432\u0440\u0430\u043B\u044C 2022 - \u0410\u0432\u0433\u0443\u0441\u0442 2026"
+            }
+          ]
+        },
+        {
+          "Row": 2,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "\u042E\u043D\u0438\u0442-\u0422"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041C\u043E\u0441\u043A\u0432\u0430"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0434\u0443\u0449\u0438\u0439 \u0438\u043D\u0436\u0435\u043D\u0435\u0440-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435 \u0444\u0443\u043D\u043A\u0446\u0438\u043E\u043D\u0430\u043B\u0430 (\u041E\u0442\u0447\u0451\u0442\u044B, \u041C\u043E\u0434\u0443\u043B\u0438, \u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438);"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "C#, ASP.NET, .NET Framework, WPF"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0424\u0435\u0432\u0440\u0430\u043B\u044C 2022 - \u0410\u0432\u0433\u0443\u0441\u0442 2026"
+            }
+          ]
+        },
+        {
+          "Row": 3,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "\u042E\u043D\u0438\u0442-\u0422"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041C\u043E\u0441\u043A\u0432\u0430"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0434\u0443\u0449\u0438\u0439 \u0438\u043D\u0436\u0435\u043D\u0435\u0440-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u043D\u0430\u043F\u0438\u0441\u0430\u043D\u0438\u0435 SQL-\u0437\u0430\u043F\u0440\u043E\u0441\u043E\u0432, \u0445\u0440\u0430\u043D\u0438\u043C\u044B\u0445 \u043F\u0440\u043E\u0446\u0435\u0434\u0443\u0440 (\u0440\u0430\u0431\u043E\u0442\u0430 \u043A\u0430\u043A \u0447\u0435\u0440\u0435\u0437 ADO.NET, \u0442\u0430\u043A \u0438 \u0447\u0435\u0440\u0435\u0437 ORM);"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "C#, ASP.NET, .NET Framework, WPF"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0424\u0435\u0432\u0440\u0430\u043B\u044C 2022 - \u0410\u0432\u0433\u0443\u0441\u0442 2026"
+            }
+          ]
+        },
+        {
+          "Row": 4,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "\u042E\u043D\u0438\u0442-\u0422"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041C\u043E\u0441\u043A\u0432\u0430"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0434\u0443\u0449\u0438\u0439 \u0438\u043D\u0436\u0435\u043D\u0435\u0440-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044F \u0438\u043D\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0433\u043E API \u0434\u043B\u044F \u0432\u0437\u0430\u0438\u043C\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F \u0441 \u0432\u043D\u0435\u0448\u043D\u0438\u043C\u0438 \u0441\u0438\u0441\u0442\u0435\u043C\u0430\u043C\u0438 \u0438 \u0432\u043D\u0443\u0442\u0440\u0435\u043D\u043D\u0438\u043C\u0438 \u0441\u0435\u0440\u0432\u0438\u0441\u0430\u043C\u0438;"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "C#, ASP.NET, .NET Framework, WPF"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0424\u0435\u0432\u0440\u0430\u043B\u044C 2022 - \u0410\u0432\u0433\u0443\u0441\u0442 2026"
+            }
+          ]
+        },
+        {
+          "Row": 5,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "\u042E\u043D\u0438\u0442-\u0422"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041C\u043E\u0441\u043A\u0432\u0430"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0434\u0443\u0449\u0438\u0439 \u0438\u043D\u0436\u0435\u043D\u0435\u0440-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u0443\u0447\u0430\u0441\u0442\u0438\u0435 \u0432 \u043A\u043E\u043D\u0442\u0440\u043E\u043B\u0435 \u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u043D\u043E\u0433\u043E \u043A\u043E\u0434\u0430;"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "C#, ASP.NET, .NET Framework, WPF"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0424\u0435\u0432\u0440\u0430\u043B\u044C 2022 - \u0410\u0432\u0433\u0443\u0441\u0442 2026"
+            }
+          ]
+        },
+        {
+          "Row": 6,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "\u042E\u043D\u0438\u0442-\u0422"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041C\u043E\u0441\u043A\u0432\u0430"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0434\u0443\u0449\u0438\u0439 \u0438\u043D\u0436\u0435\u043D\u0435\u0440-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u0443\u0447\u0430\u0441\u0442\u0438\u0435 \u0432 \u043E\u0446\u0435\u043D\u043A\u0435 \u043D\u043E\u0432\u043E\u0433\u043E \u0444\u0443\u043D\u043A\u0446\u0438\u043E\u043D\u0430\u043B\u0430;"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "C#, ASP.NET, .NET Framework, WPF"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0424\u0435\u0432\u0440\u0430\u043B\u044C 2022 - \u0410\u0432\u0433\u0443\u0441\u0442 2026"
+            }
+          ]
+        },
+        {
+          "Row": 7,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "\u042E\u043D\u0438\u0442-\u0422"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041C\u043E\u0441\u043A\u0432\u0430"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0434\u0443\u0449\u0438\u0439 \u0438\u043D\u0436\u0435\u043D\u0435\u0440-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u0430 \u0438 \u0434\u043E\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u043D\u0443\u0442\u0440\u0435\u043D\u043D\u0435\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u044B \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u0438 \u0441\u0431\u043E\u0440\u043A\u0438 \u0438 \u0434\u0435\u043F\u043B\u043E\u044F."
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "C#, ASP.NET, .NET Framework, WPF"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0424\u0435\u0432\u0440\u0430\u043B\u044C 2022 - \u0410\u0432\u0433\u0443\u0441\u0442 2026"
+            }
+          ]
+        },
+        {
+          "Row": 8,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "\u0412\u0435\u043B\u0434\u0431\u0443\u043A"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041D\u0438\u0436\u043D\u0438\u0439 \u041D\u043E\u0432\u0433\u043E\u0440\u043E\u0434"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0418\u043D\u0436\u0435\u043D\u0435\u0440-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "\u0420\u0430\u0431\u043E\u0442\u0430 \u0441\u0432\u044F\u0437\u0430\u043D\u0430 \u0441 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u043E\u0439 \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u0438:"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "C#, .NET 6, WPF, WinForms, Excel"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0418\u044E\u043B\u044C 2020 - \u042F\u043D\u0432\u0430\u0440\u044C 2022"
+            }
+          ],
+          "FormatIndex": 1
+        },
+        {
+          "Row": 9,
+          "Height": 26,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "\u0412\u0435\u043B\u0434\u0431\u0443\u043A"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041D\u0438\u0436\u043D\u0438\u0439 \u041D\u043E\u0432\u0433\u043E\u0440\u043E\u0434"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0418\u043D\u0436\u0435\u043D\u0435\u0440-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u0440\u0430\u0431\u043E\u0442\u0430 \u0441 \u044D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u043D\u044B\u043C\u0438 \u0442\u0430\u0431\u043B\u0438\u0446\u0430\u043C\u0438 (\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430/\u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430 \u0444\u0430\u0439\u043B\u043E\u0432 \u0434\u043B\u044F \u043E\u0442\u0447\u0451\u0442\u043D\u043E\u0441\u0442\u0438);"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "C#, .NET 6, WPF, WinForms, Excel"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0418\u044E\u043B\u044C 2020 - \u042F\u043D\u0432\u0430\u0440\u044C 2022"
+            }
+          ]
+        },
+        {
+          "Row": 10,
+          "Height": 26,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "\u0412\u0435\u043B\u0434\u0431\u0443\u043A"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041D\u0438\u0436\u043D\u0438\u0439 \u041D\u043E\u0432\u0433\u043E\u0440\u043E\u0434"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0418\u043D\u0436\u0435\u043D\u0435\u0440-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043D\u0430\u0434\u0441\u0442\u0440\u043E\u0435\u043A \u0434\u043B\u044F Excel;"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "C#, .NET 6, WPF, WinForms, Excel"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0418\u044E\u043B\u044C 2020 - \u042F\u043D\u0432\u0430\u0440\u044C 2022"
+            }
+          ]
+        },
+        {
+          "Row": 11,
+          "Height": 26,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "\u0412\u0435\u043B\u0434\u0431\u0443\u043A"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041D\u0438\u0436\u043D\u0438\u0439 \u041D\u043E\u0432\u0433\u043E\u0440\u043E\u0434"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0418\u043D\u0436\u0435\u043D\u0435\u0440-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043F\u0440\u0438\u043A\u043B\u0430\u0434\u043D\u044B\u0445 \u0440\u0435\u0448\u0435\u043D\u0438\u0439 \u0434\u043B\u044F \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u0438 \u0437\u0430\u0434\u0430\u0447 \u0441 \u043C\u043D\u043E\u0433\u043E\u043F\u043E\u0442\u043E\u0447\u043D\u043E\u0439 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u043E\u0439 \u0434\u0430\u043D\u043D\u044B\u0445 \u0438 \u0438\u043D\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u044E \u0441 \u0411\u0414 MySQL, SQLite;"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "C#, .NET 6, WPF, WinForms, Excel"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0418\u044E\u043B\u044C 2020 - \u042F\u043D\u0432\u0430\u0440\u044C 2022"
+            }
+          ]
+        },
+        {
+          "Row": 12,
+          "Height": 26,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "\u0412\u0435\u043B\u0434\u0431\u0443\u043A"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041D\u0438\u0436\u043D\u0438\u0439 \u041D\u043E\u0432\u0433\u043E\u0440\u043E\u0434"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0418\u043D\u0436\u0435\u043D\u0435\u0440-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043F\u0440\u0438\u043A\u043B\u0430\u0434\u043D\u044B\u0445 \u0440\u0435\u0448\u0435\u043D\u0438\u0439 \u043D\u0430 WPF/WinForms \u0434\u043B\u044F \u0432\u043D\u0443\u0442\u0440\u0435\u043D\u043D\u0438\u0445 \u043D\u0443\u0436\u0434 \u0431\u0438\u0437\u043D\u0435\u0441\u0430."
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "C#, .NET 6, WPF, WinForms, Excel"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0418\u044E\u043B\u044C 2020 - \u042F\u043D\u0432\u0430\u0440\u044C 2022"
+            }
+          ]
+        },
+        {
+          "Row": 13,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "Burbon.ru"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041D\u0438\u0436\u043D\u0438\u0439 \u041D\u043E\u0432\u0433\u043E\u0440\u043E\u0434"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0431-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "\u0420\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0438 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u0430 \u043A\u043E\u043C\u043C\u0435\u0440\u0447\u0435\u0441\u043A\u0438\u0445 \u0441\u0430\u0439\u0442\u043E\u0432, \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442-\u043C\u0430\u0433\u0430\u0437\u0438\u043D\u043E\u0432:"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "PHP, Bitrix"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0410\u043F\u0440\u0435\u043B\u044C 2017 - \u0424\u0435\u0432\u0440\u0430\u043B\u044C 2020"
+            }
+          ],
+          "FormatIndex": 0
+        },
+        {
+          "Row": 14,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "Burbon.ru"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041D\u0438\u0436\u043D\u0438\u0439 \u041D\u043E\u0432\u0433\u043E\u0440\u043E\u0434"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0431-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u0438\u043D\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u044F \u043F\u043B\u0430\u0442\u0451\u0436\u043D\u044B\u0445 \u0441\u0438\u0441\u0442\u0435\u043C;"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "PHP, Bitrix"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0410\u043F\u0440\u0435\u043B\u044C 2017 - \u0424\u0435\u0432\u0440\u0430\u043B\u044C 2020"
+            }
+          ]
+        },
+        {
+          "Row": 15,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "Burbon.ru"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041D\u0438\u0436\u043D\u0438\u0439 \u041D\u043E\u0432\u0433\u043E\u0440\u043E\u0434"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0431-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u043A\u0430\u0441\u0442\u043E\u043C\u043D\u0430\u044F \u0431\u0438\u0437\u043D\u0435\u0441-\u043B\u043E\u0433\u0438\u043A\u0430;"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "PHP, Bitrix"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0410\u043F\u0440\u0435\u043B\u044C 2017 - \u0424\u0435\u0432\u0440\u0430\u043B\u044C 2020"
+            }
+          ]
+        },
+        {
+          "Row": 16,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "Burbon.ru"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041D\u0438\u0436\u043D\u0438\u0439 \u041D\u043E\u0432\u0433\u043E\u0440\u043E\u0434"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0431-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044F \u043C\u0443\u043B\u044C\u0442\u0438\u0440\u0435\u0433\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u0438;"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "PHP, Bitrix"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0410\u043F\u0440\u0435\u043B\u044C 2017 - \u0424\u0435\u0432\u0440\u0430\u043B\u044C 2020"
+            }
+          ]
+        },
+        {
+          "Row": 17,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "Burbon.ru"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041D\u0438\u0436\u043D\u0438\u0439 \u041D\u043E\u0432\u0433\u043E\u0440\u043E\u0434"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0431-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044F \u0434\u0438\u043D\u0430\u043C\u0438\u0447\u0435\u0441\u043A\u043E\u0433\u043E \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u0430;"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "PHP, Bitrix"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0410\u043F\u0440\u0435\u043B\u044C 2017 - \u0424\u0435\u0432\u0440\u0430\u043B\u044C 2020"
+            }
+          ]
+        },
+        {
+          "Row": 18,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "Burbon.ru"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041D\u0438\u0436\u043D\u0438\u0439 \u041D\u043E\u0432\u0433\u043E\u0440\u043E\u0434"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0431-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044F \u0438\u043D\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u0438/\u0441\u0438\u043D\u0445\u0440\u043E\u043D\u0438\u0437\u0430\u0446\u0438\u0438 \u043F\u043E\u043B\u043D\u043E\u0433\u043E \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0430 \u043F\u043E \u043F\u0440\u0435\u0434\u043E\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u043D\u044B\u043C \u0434\u0430\u043D\u043D\u044B\u043C;"
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "PHP, Bitrix"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0410\u043F\u0440\u0435\u043B\u044C 2017 - \u0424\u0435\u0432\u0440\u0430\u043B\u044C 2020"
+            }
+          ]
+        },
+        {
+          "Row": 19,
+          "Height": 23,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "Burbon.ru"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "\u041D\u0438\u0436\u043D\u0438\u0439 \u041D\u043E\u0432\u0433\u043E\u0440\u043E\u0434"
+            },
+            {
+              "Col": 2,
+              "Type": 8,
+              "Data": "\u0412\u0435\u0431-\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442"
+            },
+            {
+              "Col": 3,
+              "Type": 8,
+              "Data": "- \u043F\u0440\u043E\u0432\u0451\u043B \u0430\u043D\u0430\u043B\u0438\u0437 \u0438 \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0443 \u0442\u0435\u0441\u0442\u043E\u0432\u043E\u0433\u043E \u0441\u0442\u0435\u043D\u0434\u0430 \u0434\u043B\u044F \u0431\u0443\u0434\u0443\u0449\u0438\u0445 \u043F\u0440\u043E\u0435\u043A\u0442\u043E\u0432."
+            },
+            {
+              "Col": 4,
+              "Type": 8,
+              "Data": "PHP, Bitrix"
+            },
+            {
+              "Col": 5,
+              "Type": 8,
+              "Data": "\u0410\u043F\u0440\u0435\u043B\u044C 2017 - \u0424\u0435\u0432\u0440\u0430\u043B\u044C 2020"
+            }
+          ]
+        }
+      ],
+      "FreezeState": {
+        "Top": 0,
+        "Bottom": 0,
+        "Left": 0,
+        "Right": 0
+      },
+      "Columns": [
+        {
+          "Heading": "\u041C\u0435\u0441\u0442\u043E \u0440\u0430\u0431\u043E\u0442\u044B",
+          "Width": 116,
+          "ColIndex": 0
+        },
+        {
+          "Heading": "\u0413\u043E\u0440\u043E\u0434",
+          "Width": 145,
+          "ColIndex": 1
+        },
+        {
+          "Heading": "\u0414\u043E\u043B\u0436\u043D\u043E\u0441\u0442\u044C",
+          "Width": 190,
+          "ColIndex": 2
+        },
+        {
+          "Heading": "\u041E\u0431\u044F\u0437\u0430\u043D\u043D\u043E\u0441\u0442\u0438 (\u0427\u0435\u043C \u0437\u0430\u043D\u0438\u043C\u0430\u043B\u0441\u044F)",
+          "Width": 560,
+          "ColIndex": 3
+        },
+        {
+          "Heading": "\u0421\u0442\u0435\u043A",
+          "Width": 252,
+          "ColIndex": 4
+        },
+        {
+          "Heading": "\u041F\u0435\u0440\u0438\u043E\u0434 \u0440\u0430\u0431\u043E\u0442\u044B",
+          "Width": 207,
+          "ColIndex": 5
+        }
+      ],
+      "CellFormats": [
+        {
+          "RegionString": "E1:F1",
+          "Value": 2
+        },
+        {
+          "RegionString": "A1:C1",
+          "Value": 2
+        },
+        {
+          "RegionString": "D1",
+          "Value": 2
+        },
+        {
+          "RegionString": "A2",
+          "Value": 3
+        },
+        {
+          "RegionString": "B2",
+          "Value": 3
+        },
+        {
+          "RegionString": "C2",
+          "Value": 3
+        },
+        {
+          "RegionString": "A3",
+          "Value": 3
+        },
+        {
+          "RegionString": "B3",
+          "Value": 3
+        },
+        {
+          "RegionString": "A4",
+          "Value": 3
+        },
+        {
+          "RegionString": "B4",
+          "Value": 3
+        },
+        {
+          "RegionString": "A5",
+          "Value": 3
+        },
+        {
+          "RegionString": "B5",
+          "Value": 3
+        },
+        {
+          "RegionString": "A6",
+          "Value": 3
+        },
+        {
+          "RegionString": "B6",
+          "Value": 3
+        },
+        {
+          "RegionString": "A7",
+          "Value": 3
+        },
+        {
+          "RegionString": "B7",
+          "Value": 3
+        },
+        {
+          "RegionString": "A8:C8",
+          "Value": 3
+        },
+        {
+          "RegionString": "A9:C9",
+          "Value": 2
+        },
+        {
+          "RegionString": "C3",
+          "Value": 3
+        },
+        {
+          "RegionString": "C4",
+          "Value": 3
+        },
+        {
+          "RegionString": "C5",
+          "Value": 3
+        },
+        {
+          "RegionString": "C6",
+          "Value": 3
+        },
+        {
+          "RegionString": "C7",
+          "Value": 3
+        },
+        {
+          "RegionString": "D2:D7",
+          "Value": 4
+        },
+        {
+          "RegionString": "D8",
+          "Value": 4
+        },
+        {
+          "RegionString": "D9",
+          "Value": 2
+        },
+        {
+          "RegionString": "E2",
+          "Value": 5
+        },
+        {
+          "RegionString": "F2",
+          "Value": 5
+        },
+        {
+          "RegionString": "E3",
+          "Value": 5
+        },
+        {
+          "RegionString": "F3",
+          "Value": 5
+        },
+        {
+          "RegionString": "E4",
+          "Value": 5
+        },
+        {
+          "RegionString": "F4",
+          "Value": 5
+        },
+        {
+          "RegionString": "E5",
+          "Value": 5
+        },
+        {
+          "RegionString": "F5",
+          "Value": 5
+        },
+        {
+          "RegionString": "E6",
+          "Value": 5
+        },
+        {
+          "RegionString": "F6",
+          "Value": 5
+        },
+        {
+          "RegionString": "E7",
+          "Value": 5
+        },
+        {
+          "RegionString": "F7",
+          "Value": 5
+        },
+        {
+          "RegionString": "E8:F8",
+          "Value": 5
+        },
+        {
+          "RegionString": "E9:F9",
+          "Value": 2
+        },
+        {
+          "RegionString": "A10",
+          "Value": 6
+        },
+        {
+          "RegionString": "B10",
+          "Value": 6
+        },
+        {
+          "RegionString": "C10",
+          "Value": 6
+        },
+        {
+          "RegionString": "F10",
+          "Value": 6
+        },
+        {
+          "RegionString": "E10",
+          "Value": 6
+        },
+        {
+          "RegionString": "E11",
+          "Value": 6
+        },
+        {
+          "RegionString": "F11",
+          "Value": 6
+        },
+        {
+          "RegionString": "F12",
+          "Value": 6
+        },
+        {
+          "RegionString": "E13:F13",
+          "Value": 6
+        },
+        {
+          "RegionString": "A11",
+          "Value": 6
+        },
+        {
+          "RegionString": "B11",
+          "Value": 6
+        },
+        {
+          "RegionString": "C11",
+          "Value": 6
+        },
+        {
+          "RegionString": "A12",
+          "Value": 6
+        },
+        {
+          "RegionString": "B12",
+          "Value": 6
+        },
+        {
+          "RegionString": "C12",
+          "Value": 6
+        },
+        {
+          "RegionString": "E12",
+          "Value": 6
+        },
+        {
+          "RegionString": "A13:C13",
+          "Value": 6
+        },
+        {
+          "RegionString": "D10:D13",
+          "Value": 7
+        },
+        {
+          "RegionString": "A15",
+          "Value": 3
+        },
+        {
+          "RegionString": "B15",
+          "Value": 3
+        },
+        {
+          "RegionString": "C15",
+          "Value": 3
+        },
+        {
+          "RegionString": "A16",
+          "Value": 3
+        },
+        {
+          "RegionString": "B16",
+          "Value": 3
+        },
+        {
+          "RegionString": "C16",
+          "Value": 3
+        },
+        {
+          "RegionString": "A17",
+          "Value": 3
+        },
+        {
+          "RegionString": "B17",
+          "Value": 3
+        },
+        {
+          "RegionString": "C17",
+          "Value": 3
+        },
+        {
+          "RegionString": "A18",
+          "Value": 3
+        },
+        {
+          "RegionString": "B18",
+          "Value": 3
+        },
+        {
+          "RegionString": "C18",
+          "Value": 3
+        },
+        {
+          "RegionString": "A19",
+          "Value": 3
+        },
+        {
+          "RegionString": "B19",
+          "Value": 3
+        },
+        {
+          "RegionString": "C19",
+          "Value": 3
+        },
+        {
+          "RegionString": "A20",
+          "Value": 3
+        },
+        {
+          "RegionString": "B20",
+          "Value": 3
+        },
+        {
+          "RegionString": "C20",
+          "Value": 3
+        },
+        {
+          "RegionString": "D14",
+          "Value": 8
+        },
+        {
+          "RegionString": "D15:D20",
+          "Value": 4
+        },
+        {
+          "RegionString": "E15",
+          "Value": 3
+        },
+        {
+          "RegionString": "F15",
+          "Value": 3
+        },
+        {
+          "RegionString": "E16",
+          "Value": 3
+        },
+        {
+          "RegionString": "F16",
+          "Value": 3
+        },
+        {
+          "RegionString": "E17",
+          "Value": 3
+        },
+        {
+          "RegionString": "F17",
+          "Value": 3
+        },
+        {
+          "RegionString": "E18",
+          "Value": 3
+        },
+        {
+          "RegionString": "F18",
+          "Value": 3
+        },
+        {
+          "RegionString": "E19",
+          "Value": 3
+        },
+        {
+          "RegionString": "F19",
+          "Value": 3
+        },
+        {
+          "RegionString": "E20",
+          "Value": 3
+        },
+        {
+          "RegionString": "F20",
+          "Value": 3
+        },
+        {
+          "RegionString": "E14:F14",
+          "Value": 2
+        },
+        {
+          "RegionString": "A14:C14",
+          "Value": 2
+        }
+      ],
+      "NumRows": 97,
+      "NumCols": 30,
+      "DefaultWidth": 105,
+      "DefaultHeight": 24
+    }
+  ]
+}
