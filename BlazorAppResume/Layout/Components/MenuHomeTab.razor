@@ -3,7 +3,7 @@
 @inject WorkbookService WorkbookService
 @implements IDisposable
 
-<div class="ribbon-scroll d-flex flex-nowrap align-items-stretch gap-2 px-2 pt-1 pb-0 h-100 overflow-x-auto overflow-y-hidden">
+<div class="ribbon-scroll d-flex flex-nowrap align-items-stretch gap-1 px-2 pt-1 pb-0 h-100 overflow-x-auto overflow-y-hidden">
 
     <div class="col-auto d-flex flex-column justify-content-between text-center px-3">
         <div class="d-flex flex-column align-items-center gap-2">
@@ -142,6 +142,42 @@
     </div>
 
     <div class="vr h-100 mx-1"></div>
+
+    <div class="col-auto d-flex flex-column justify-content-between text-center px-2">
+        <div class="d-grid gap-1" style="grid-template-columns: repeat(3, 1.25rem);">
+            @foreach (var color in Colors)
+            {
+                <button type="button"
+                        class="btn p-0 border @color.CssClass"
+                        style="width: 1.25rem; height: 1.25rem;"
+                        title="@color.Title"
+                        aria-label="@color.Title"
+                        @onclick="() => ApplyFontColor(color.Value)"></button>
+            }
+        </div>
+        <div class="text-center text-secondary small lh-1 m-1">
+            Цвет шрифта
+        </div>
+    </div>
+
+    <div class="vr h-100 mx-1"></div>
+
+    <div class="col-auto d-flex flex-column justify-content-between text-center px-2">
+        <div class="d-grid gap-1" style="grid-template-columns: repeat(3, 1.25rem);">
+            @foreach (var color in Colors)
+            {
+                <button type="button"
+                        class="btn p-0 border @color.CssClass"
+                        style="width: 1.25rem; height: 1.25rem;"
+                        title="@color.Title"
+                        aria-label="@color.Title"
+                        @onclick="() => ApplyBackgroundColor(color.Value)"></button>
+            }
+        </div>
+        <div class="text-center text-secondary small lh-1 m-1">
+            Цвет фона
+        </div>
+    </div>
 </div>
 
 @code {
@@ -155,6 +191,20 @@
     // .bds-sheet-cell в app.css.
     private const string FontFamilyVariable = "--cell-font-family";
     private const string FontSizeVariable = "--cell-font-size";
+
+    // Палитра Bootstrap: классы для образцов и значения для CellFormat.
+    private static readonly (string Title, string CssClass, string Value)[] Colors =
+    {
+        ("Чёрный", "bg-dark", "#212529"),
+        ("Синий", "bg-primary", "#0d6efd"),
+        ("Красный", "bg-danger", "#dc3545"),
+        ("Серый", "bg-secondary", "#6c757d"),
+        ("Голубой", "bg-info", "#0dcaf0"),
+        ("Жёлтый", "bg-warning", "#ffc107"),
+        ("Светлосерый", "bg-light", "#f8f9fa"),
+        ("Белый", "bg-white", "#ffffff"),
+        ("Зелёный", "bg-success", "#198754")
+    };
 
     /*private bool IsSelectionEmpty => WorkbookService.ActiveSheet?.Selection.IsEmpty() ?? true;*/
       
@@ -299,6 +349,16 @@
     private void ApplyVerticalAlign(TextAlign align)
     {
         WorkbookService.ApplyVerticalAlign(align);
+    }
+
+    private void ApplyFontColor(string color)
+    {
+        WorkbookService.ApplyForegroundColor(color);
+    }
+
+    private void ApplyBackgroundColor(string color)
+    {
+        WorkbookService.ApplyBackgroundColor(color);
     }
 
     public void Dispose()

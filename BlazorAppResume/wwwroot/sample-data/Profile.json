@@ -1,26 +1,6 @@
 {
   "Formats": [
     {
-      "BackgroundColor": "#198754",
-      "ForegroundColor": "#ffffff",
-      "FontWeight": "bold",
-      "HorizontalTextAlign": 1,
-      "VerticalTextAlign": 1,
-      "CssVariables": {
-        "--cell-font-size": "18px"
-      }
-    },
-    {
-      "BackgroundColor": "#d1e7dd",
-      "ForegroundColor": "#0a3622",
-      "FontWeight": "bold",
-      "FontStyle": "italic",
-      "VerticalTextAlign": 1,
-      "CssVariables": {
-        "--cell-font-size": "16px"
-      }
-    },
-    {
       "VerticalTextAlign": 1,
       "CssVariables": {
         "--cell-font-size": "14px"
@@ -41,10 +21,30 @@
       }
     },
     {
+      "BackgroundColor": "#198754",
+      "ForegroundColor": "#ffffff",
+      "FontWeight": "bold",
+      "HorizontalTextAlign": 1,
+      "VerticalTextAlign": 1,
+      "CssVariables": {
+        "--cell-font-size": "18px"
+      }
+    },
+    {
       "HorizontalTextAlign": 1,
       "VerticalTextAlign": 1,
       "CssVariables": {
         "--cell-font-size": "14px"
+      }
+    },
+    {
+      "BackgroundColor": "#6c757d",
+      "ForegroundColor": "#f8f9fa",
+      "FontWeight": "bold",
+      "FontStyle": "italic",
+      "VerticalTextAlign": 1,
+      "CssVariables": {
+        "--cell-font-size": "16px"
       }
     },
     {
@@ -204,7 +204,7 @@
         },
         {
           "Row": 12,
-          "Height": 64,
+          "Height": 45,
           "Cells": [
             {
               "Col": 0,
@@ -289,7 +289,7 @@
           "ColIndex": 0
         },
         {
-          "Width": 185,
+          "Width": 240,
           "ColIndex": 1
         },
         {
@@ -319,80 +319,80 @@
       ],
       "CellFormats": [
         {
-          "RegionString": "A1:H1",
+          "RegionString": "A3:B6",
           "Value": 0
         },
         {
-          "RegionString": "A2:H2",
-          "Value": 1
-        },
-        {
-          "RegionString": "A3:B6",
-          "Value": 2
-        },
-        {
-          "RegionString": "A8:H8",
-          "Value": 1
-        },
-        {
           "RegionString": "A9:H9",
-          "Value": 3
-        },
-        {
-          "RegionString": "A15:H15",
-          "Value": 1
-        },
-        {
-          "RegionString": "A11:H11",
           "Value": 1
         },
         {
           "RegionString": "A12",
-          "Value": 4
+          "Value": 2
         },
         {
           "RegionString": "B12:E12",
-          "Value": 4
+          "Value": 2
         },
         {
           "RegionString": "F12:G12",
+          "Value": 2
+        },
+        {
+          "RegionString": "A1:H1",
+          "Value": 3
+        },
+        {
+          "RegionString": "H12",
           "Value": 4
         },
         {
           "RegionString": "A13",
-          "Value": 4
-        },
-        {
-          "RegionString": "B13:E13",
-          "Value": 4
+          "Value": 2
         },
         {
           "RegionString": "F13:G13",
-          "Value": 4
-        },
-        {
-          "RegionString": "H12",
-          "Value": 5
+          "Value": 2
         },
         {
           "RegionString": "H13",
+          "Value": 4
+        },
+        {
+          "RegionString": "A2:H2",
           "Value": 5
         },
         {
           "RegionString": "A16:B17",
-          "Value": 2
-        },
-        {
-          "RegionString": "F16:H16",
-          "Value": 4
+          "Value": 0
         },
         {
           "RegionString": "C16:E16",
           "Value": 6
         },
         {
+          "RegionString": "F16:H16",
+          "Value": 2
+        },
+        {
           "RegionString": "C17:H17",
           "Value": 6
+        },
+        {
+          "RegionString": "A8:H8",
+          "Value": 5
+        },
+        {
+          "RegionString": "A11:H11",
+          "Value": 5
+        },
+        {
+          "RegionString": "A15:H15",
+          "Value": 5
+        },
+        {
+          "RegionString": "B13:E13",
+          "Value": 2
         }
       ],
       "Merges": [

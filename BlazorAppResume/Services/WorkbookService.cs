@@ -58,7 +58,7 @@ namespace BlazorAppResume.Services
             return _activeSheet.GetFormat(activeCell.row, activeCell.col);
         }
 
-        public void ApplyFormat(CellFormat format)
+        public void ApplyFormat(CellFormat format, bool autoFitRows = true)
         {
             if (_activeSheet == null || _activeSheet.Selection.IsEmpty())
                 return;
@@ -71,7 +71,8 @@ namespace BlazorAppResume.Services
             }
             _activeSheet.Commands.EndCommandGroup();
 
-            AutoFitRows();
+            if (autoFitRows)
+                AutoFitRows();
         }
 
         public void ApplyHorizontalAlign(TextAlign align)
@@ -82,6 +83,17 @@ namespace BlazorAppResume.Services
         public void ApplyVerticalAlign(TextAlign align)
         {
             ApplyFormat(new CellFormat { VerticalTextAlign = align });
+        }
+
+        public void ApplyBackgroundColor(string color)
+        {
+            // Цвет не влияет на размер текста, поэтому высоту строк не пересчитываем.
+            ApplyFormat(new CellFormat { BackgroundColor = color }, autoFitRows: false);
+        }
+
+        public void ApplyForegroundColor(string color)
+        {
+            ApplyFormat(new CellFormat { ForegroundColor = color }, autoFitRows: false);
         }
 
         public void MergeCells()
@@ -115,6 +127,8 @@ namespace BlazorAppResume.Services
                 TextDecoration = null,
                 HorizontalTextAlign = null,
                 VerticalTextAlign = null,
+                BackgroundColor = null,
+                ForegroundColor = null,
                 TextWrap = TextWrapping.Clip
             };
 
