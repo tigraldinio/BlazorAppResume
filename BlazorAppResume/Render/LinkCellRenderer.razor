@@ -1,0 +1,30 @@
+@namespace BlazorAppResume.Render
+@inherits BlazorDatasheet.Render.BaseRenderer
+
+@if (Href is not null)
+{
+    <a href="@Href"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="text-success text-decoration-underline"
+       title="@ValueText">@ValueText</a>
+}
+else
+{
+    <span>@ValueText</span>
+}
+
+@code {
+    private string ValueText => Cell.Value?.ToString() ?? string.Empty;
+
+    private string? Href
+    {
+        get
+        {
+            if (!Uri.TryCreate(ValueText, UriKind.Absolute, out var uri))
+                return null;
+
+            return uri.Scheme is "http" or "https" ? uri.AbsoluteUri : null;
+        }
+    }
+}

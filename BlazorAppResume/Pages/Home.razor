@@ -1,10 +1,13 @@
 ﻿@page "/"
 
+@using BlazorAppResume.Render
 @using BlazorAppResume.Services
 @using BlazorDatasheet
 @using BlazorDatasheet.Core.Data
 @using BlazorDatasheet.Core.Serialization.Json
+@using BlazorDatasheet.Edit.DefaultComponents
 @using BlazorDatasheet.Menu
+@using BlazorDatasheet.Render
 
 @inject WorkbookService WorkbookService
 @inject HttpClient Http
@@ -12,7 +15,10 @@
 
 <PageTitle>Резюме</PageTitle>
 
-<Datasheet @ref="sheetComponent" Sheet="sheet" MenuOptions="customMenuOptions" />
+<Datasheet @ref="sheetComponent"
+           Sheet="sheet"
+           MenuOptions="customMenuOptions"
+           CustomCellTypeDefinitions="customCellTypes" />
 
 @code {
 
@@ -24,6 +30,12 @@
         {
             HeaderMenuEnabled = false
         };
+
+    // Ячейки с внешними ссылками: текст ячейки — URL, отрисовывается как <a>.
+    private readonly Dictionary<string, CellTypeDefinition> customCellTypes = new()
+    {
+        ["link"] = CellTypeDefinition.Create<TextEditorComponent, LinkCellRenderer>()
+    };
 
     protected override async Task OnInitializedAsync()
     {

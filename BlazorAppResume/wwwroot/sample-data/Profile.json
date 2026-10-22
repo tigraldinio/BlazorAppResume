@@ -284,6 +284,22 @@
               "Data": "\u002B7(953) 552-86-34"
             }
           ]
+        },
+        {
+          "Row": 17,
+          "Height": 26,
+          "Cells": [
+            {
+              "Col": 0,
+              "Type": 8,
+              "Data": "\u0420\u0435\u0437\u044E\u043C\u0435:"
+            },
+            {
+              "Col": 1,
+              "Type": 8,
+              "Data": "https://hh.ru/resume/713e20b8ff112e73b90039ed1f334572465155"
+            }
+          ]
         }
       ],
       "FreezeState": {
@@ -410,6 +426,14 @@
         {
           "RegionString": "C17:H17",
           "Value": 4
+        },
+        {
+          "RegionString": "A18",
+          "Value": 2
+        },
+        {
+          "RegionString": "B18:H18",
+          "Value": 4
         }
       ],
       "Merges": [
@@ -488,6 +512,12 @@
         {
           "RegionString": "D6:H6",
           "Value": true
+        }
+      ],
+      "Types": [
+        {
+          "RegionString": "B18",
+          "Value": "link"
         }
       ],
       "NumRows": 97,
