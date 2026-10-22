@@ -63,15 +63,41 @@
         content: var(--blazor-load-percentage-text, "Loading");
     }
 
-/* Ribbon: one row that scrolls horizontally on narrow windows. The scrollbar is hidden so
-   it cannot steal height from the group captions pinned to the bottom edge. */
+/* Ribbon: one row that scrolls horizontally on narrow windows. The scrollbar is
+   visible so it is clear that the ribbon can be scrolled; the pane is made a bit
+   taller on narrow screens to reserve room for it and keep the captions visible. */
+.ribbon-pane {
+    height: 80px;
+}
+
+@media (max-width: 900px) {
+    .ribbon-pane {
+        height: 88px;
+    }
+}
+
 .ribbon-scroll {
-    scrollbar-width: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bs-secondary) var(--bs-secondary-bg);
 }
 
     .ribbon-scroll::-webkit-scrollbar {
-        display: none;
+        height: 0.5rem;
     }
+
+    .ribbon-scroll::-webkit-scrollbar-track {
+        background: var(--bs-secondary-bg);
+        border-radius: 0.25rem;
+    }
+
+    .ribbon-scroll::-webkit-scrollbar-thumb {
+        background: var(--bs-secondary);
+        border-radius: 0.25rem;
+    }
+
+        .ribbon-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--bs-dark);
+        }
 
 /* Компактная лента: стандартные btn-sm/form-select-sm слишком высокие для
    фиксированной высоты вкладки. Уменьшаем только элементы внутри ленты. */
