@@ -1,57 +1,78 @@
 ﻿@page "/feedback"
-@inject HttpClient Http
 
-<PageTitle>Weather</PageTitle>
+<PageTitle>Обратная связь</PageTitle>
 
-<h1>Weather</h1>
+@* Поля и entry-ID соответствуют форме Google; отправка идёт в её formResponse. *@
+<div class="container-fluid py-4 py-lg-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex align-items-start gap-3 mb-4">
+                        <div class="rounded-circle bg-success-subtle text-success p-3 lh-1 flex-shrink-0">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="2" />
+                                <path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="h3 mb-1">Обратная связь</span>
+                            <p class="text-secondary mb-0">Оставьте сообщение, чтобы протестировать форму.</p>
+                        </div>
+                    </div>
 
-<p>This component demonstrates fetching data from the server.</p>
+                    <form action="https://docs.google.com/forms/d/e/1FAIpQLSceRMPJGMBgg63P30MPuzKTH_Tu8m6bQj3J8Qtizy-2U4Enrg/formResponse"
+                          method="post"
+                          accept-charset="UTF-8"
+                          target="_blank">
+                        <input type="hidden" name="fvv" value="1" />
+                        <input type="hidden" name="pageHistory" value="0" />
 
-@if (forecasts == null)
-{
-    <p><em>Loading...</em></p>
-}
-else
-{
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th aria-label="Temperature in Celsius">Temp. (C)</th>
-                <th aria-label="Temperature in Fahrenheit">Temp. (F)</th>
-                <th>Summary</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var forecast in forecasts)
-            {
-                <tr>
-                    <td>@forecast.Date.ToShortDateString()</td>
-                    <td>@forecast.TemperatureC</td>
-                    <td>@forecast.TemperatureF</td>
-                    <td>@forecast.Summary</td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label for="feedback-name" class="form-label fw-semibold">
+                                    Как обращаться <span class="text-danger" aria-hidden="true">*</span>
+                                </label>
+                                <input id="feedback-name"
+                                       name="entry.1035941906"
+                                       type="text"
+                                       class="form-control"
+                                       autocomplete="name"
+                                       required />
+                            </div>
 
-@code {
-    private WeatherForecast[]? forecasts;
+                            <div class="col-12 col-md-6">
+                                <label for="feedback-contact" class="form-label fw-semibold">
+                                    Контактные данные <span class="text-danger" aria-hidden="true">*</span>
+                                </label>
+                                <input id="feedback-contact"
+                                       name="entry.579064338"
+                                       type="text"
+                                       class="form-control"
+                                       required />
+                            </div>
 
-    protected override async Task OnInitializedAsync()
-    {
-        forecasts = new WeatherForecast[0];//await Http.GetFromJsonAsync<WeatherForecast[]>("sample-data/weather.json");
-    }
+                            <div class="col-12">
+                                <label for="feedback-comment" class="form-label fw-semibold">Комментарий</label>
+                                <textarea id="feedback-comment"
+                                          name="entry.99314657"
+                                          rows="5"
+                                          class="form-control"></textarea>
+                            </div>
+                        </div>
 
-    public class WeatherForecast
-    {
-        public DateOnly Date { get; set; }
+                        <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
+                            <button type="submit" class="btn btn-success px-4">Отправить</button>
+                            <button type="reset" class="btn btn-outline-secondary">Очистить форму</button>
+                        </div>
 
-        public int TemperatureC { get; set; }
-
-        public string? Summary { get; set; }
-
-        public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-    }
-}
+                        <p class="small text-secondary mt-3 mb-0">
+                            Поля, отмеченные <span class="text-danger">*</span>, обязательны для заполнения.
+                            После отправки откроется страница подтверждения Google Форм.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
