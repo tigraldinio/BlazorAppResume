@@ -10,7 +10,9 @@
 
 <PageTitle>Резюме</PageTitle>
 
-<Datasheet @ref="sheetComponent" Sheet="sheet" MenuOptions="customMenuOptions"/>
+<SheetZoom Sheet="sheet">
+    <Datasheet @ref="sheetComponent" Sheet="sheet" MenuOptions="customMenuOptions"/>
+</SheetZoom>
 
 @code {
 

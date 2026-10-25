@@ -15,10 +15,12 @@
 
 <PageTitle>Резюме</PageTitle>
 
-<Datasheet @ref="sheetComponent"
-           Sheet="sheet"
-           MenuOptions="customMenuOptions"
-           CustomCellTypeDefinitions="customCellTypes" />
+<SheetZoom Sheet="sheet">
+    <Datasheet @ref="sheetComponent"
+               Sheet="sheet"
+               MenuOptions="customMenuOptions"
+               CustomCellTypeDefinitions="customCellTypes" />
+</SheetZoom>
 
 @code {
 

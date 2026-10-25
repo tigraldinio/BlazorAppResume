@@ -106,6 +106,74 @@
             background: var(--bs-dark);
         }
 
+/* Нижняя панель листов: вкладки и масштаб в одной строке. Вкладки
+   прокручиваются по горизонтали, если не помещаются, а кнопки масштаба
+   остаются на месте. */
+.page-list {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    height: 2.5rem;
+}
+
+/* Фиксируем высоту полосы: 2rem — вкладки, оставшиеся 0.5rem — место под
+   горизонтальную полосу прокрутки. Иначе она наезжает на вкладки или
+   обрезается нижним краем окна. */
+.page-list-scroll {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bs-secondary) var(--bs-secondary-bg);
+    -webkit-overflow-scrolling: touch;
+}
+
+.page-list-scroll .nav-tabs {
+    flex-wrap: nowrap;
+    height: 2rem;
+}
+
+.page-list-scroll .nav-link {
+    flex-shrink: 0;
+    white-space: nowrap;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.page-list-scroll::-webkit-scrollbar {
+    height: 0.5rem;
+}
+
+.page-list-scroll::-webkit-scrollbar-track {
+    background: var(--bs-secondary-bg);
+    border-radius: 0.25rem;
+}
+
+.page-list-scroll::-webkit-scrollbar-thumb {
+    background: var(--bs-secondary);
+    border-radius: 0.25rem;
+}
+
+.page-list-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--bs-dark);
+}
+
+.page-zoom-btn {
+    min-width: 2rem;
+    padding: 0.125rem 0.375rem;
+    line-height: 1.25;
+}
+
+.page-zoom-label {
+    min-width: 2.75rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
 /* Компактная лента: стандартные btn-sm/form-select-sm слишком высокие для
    фиксированной высоты вкладки. Уменьшаем только элементы внутри ленты. */
 .ribbon-scroll .btn-sm {
@@ -121,8 +189,13 @@
 
 /* Шрифт и размер ячейки из ленты (MenuHome): формат кладёт их в --cell-font-family
    и --cell-font-size, а здесь переменные превращаются в font-family/font-size.
-   Без переменной наследуем шрифт и размер листа. */
+   --sheet-zoom задаёт масштаб листа: размеры строк и столбцов меняются в модели,
+   а размер шрифта — здесь, чтобы текст масштабировался вместе с сеткой. */
+.sheet-zoom {
+    display: block;
+}
+
 .bds-sheet-cell {
     font-family: var(--cell-font-family, inherit);
-    font-size: var(--cell-font-size, inherit);
+    font-size: calc(var(--cell-font-size, var(--sheet-font-size, 0.75rem)) * var(--sheet-zoom, 1));
 }

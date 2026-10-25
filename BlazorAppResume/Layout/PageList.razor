@@ -1,19 +1,115 @@
-﻿<nav class="px-2">
-    <div class="nav nav-tabs border-bottom-0 text-white" role="tablist">
-        <NavLink class="nav-link text-light p-1 rounded-0 rounded-bottom border-top-0 px-2"
-                 ActiveClass="active text-dark" 
-                 href="" Match="NavLinkMatch.All">
-            Общая информация
-        </NavLink>
-        <NavLink class="nav-link text-light p-1 rounded-0 rounded-bottom border-top-0 px-2"
-                 ActiveClass="active text-dark"
-                 href="work_experience">
-            Опыт работы
-        </NavLink>
-        <NavLink class="nav-link text-light p-1 rounded-0 rounded-bottom border-top-0 px-2"
-                 ActiveClass="active text-dark"
-                 href="feedback">
-            Обратная связь
-        </NavLink>
+﻿@using BlazorAppResume.Services
+@inject WorkbookService WorkbookService
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JSRuntime
+@implements IDisposable
+
+<nav class="page-list px-2">
+    <div class="page-list-scroll flex-grow-1">
+        <div class="nav nav-tabs border-bottom-0 text-white flex-nowrap" role="tablist">
+
+            @* Орачиваем в div, чтобы получить прямую ссылку ElementReference для C# *@
+            <div @ref="_tab1" class="d-inline-block">
+                <NavLink class="nav-link text-light p-1 rounded-0 rounded-bottom border-top-0 px-2"
+                         ActiveClass="active text-dark"
+                         href="" Match="NavLinkMatch.All">
+                    Общая информация
+                </NavLink>
+            </div>
+
+            <div @ref="_tab2" class="d-inline-block">
+                <NavLink class="nav-link text-light p-1 rounded-0 rounded-bottom border-top-0 px-2"
+                         ActiveClass="active text-dark"
+                         href="work_experience">
+                    Опыт работы
+                </NavLink>
+            </div>
+
+            <div @ref="_tab3" class="d-inline-block">
+                <NavLink class="nav-link text-light p-1 rounded-0 rounded-bottom border-top-0 px-2"
+                         ActiveClass="active text-dark"
+                         href="feedback">
+                    Обратная связь
+                </NavLink>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="page-zoom d-flex align-items-center gap-1 flex-shrink-0">
+        <button type="button" class="btn btn-sm btn-outline-light page-zoom-btn"
+                @onclick="ZoomOut" disabled="@(!CanZoomOut)" title="Уменьшить масштаб">
+            −
+        </button>
+        <span class="page-zoom-label text-white small" aria-live="polite">@ZoomPercent%</span>
+        <button type="button" class="btn btn-sm btn-outline-light page-zoom-btn"
+                @onclick="ZoomIn" disabled="@(!CanZoomIn)" title="Увеличить масштаб">
+            +
+        </button>
     </div>
 </nav>
+
+@code {
+    // Теперь это стандартные ElementReference, у которых гарантированно есть ссылка на DOM
+    private ElementReference _tab1;
+    private ElementReference _tab2;
+    private ElementReference _tab3;
+
+    private bool HasSheet => WorkbookService.ActiveSheet != null;
+    private bool CanZoomOut => HasSheet && WorkbookService.Zoom > WorkbookService.MinZoom + 0.0001;
+    private bool CanZoomIn => HasSheet && WorkbookService.Zoom < WorkbookService.MaxZoom - 0.0001;
+    private int ZoomPercent => (int)Math.Round(WorkbookService.Zoom * 100);
+
+    protected override void OnInitialized()
+    {
+        WorkbookService.OnActiveSheetChanged += OnWorkbookChanged;
+        WorkbookService.OnZoomChanged += OnWorkbookChanged;
+        NavigationManager.LocationChanged += OnLocationChanged;
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        ScrollActiveTab();
+    }
+
+    private void ScrollActiveTab()
+    {
+        var currentPath = NavigationManager.ToBaseRelativePath(NavigationManager.Uri).ToLower();
+
+        // Выбираем конкретную HTML-обертку на основе URL
+        ElementReference activeTabWrapper = currentPath switch
+        {
+            "work_experience" => _tab2,
+            "feedback" => _tab3,
+            _ => _tab1
+        };
+
+        // Проверяем, что ссылка на DOM-элемент валидна (в Blazor WASM это делается через Id)
+        if (activeTabWrapper.Id != null && JSRuntime is IJSInProcessRuntime jsInProcess)
+        {
+            try
+            {
+                // Передаем элемент обертки напрямую во встроенный скролл браузера
+                jsInProcess.InvokeVoid("HTMLElement.prototype.scrollIntoView.call",
+                    activeTabWrapper,
+                    new { behavior = "smooth", block = "nearest", inline = "nearest" });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ошибка прокрутки: {ex.Message}");
+            }
+        }
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => StateHasChanged();
+    private void ZoomOut() => WorkbookService.ZoomOut();
+    private void ZoomIn() => WorkbookService.ZoomIn();
+    private void OnWorkbookChanged() => StateHasChanged();
+
+    public void Dispose()
+    {
+        WorkbookService.OnActiveSheetChanged -= OnWorkbookChanged;
+        WorkbookService.OnZoomChanged -= OnWorkbookChanged;
+        NavigationManager.LocationChanged -= OnLocationChanged;
+    }
+}

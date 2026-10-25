@@ -1,0 +1,40 @@
+﻿﻿@using BlazorAppResume.Services
+@using BlazorDatasheet.Core.Data
+@inject WorkbookService WorkbookService
+@implements IDisposable
+
+<div class="sheet-zoom" style="--sheet-zoom: @ZoomCss;">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter]
+    public Sheet? Sheet { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    private string ZoomCss => WorkbookService.Zoom.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+
+    protected override void OnInitialized()
+    {
+        WorkbookService.OnZoomChanged += OnZoomChanged;
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        // Размеры меняем после отрисовки: команды изменения размера вызывают
+        // перерисовку самого Datasheet, а не этого компонента.
+        WorkbookService.ApplyZoom(Sheet);
+    }
+
+    private void OnZoomChanged()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        WorkbookService.OnZoomChanged -= OnZoomChanged;
+    }
+}
