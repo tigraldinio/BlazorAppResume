@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Диагностика высоты</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+        }
+
+        body {
+            padding: 10px 10px 70px;
+            font: 16px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: #fff;
+        }
+
+        .shell {
+            display: flex;
+            flex-direction: column;
+            height: 100svh;
+            border: 3px solid #0d6efd;
+            margin-bottom: 12px;
+        }
+
+        .shell-head {
+            flex-shrink: 0;
+            padding: 6px;
+            background: #0d6efd;
+            color: #fff;
+        }
+
+        .shell-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: auto;
+            padding: 6px;
+            background: #eef4ff;
+        }
+
+        .shell-bottom {
+            flex-shrink: 0;
+            padding: 8px;
+            background: #198754;
+            color: #fff;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .fixed-bottom {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 8px;
+            background: #dc3545;
+            color: #fff;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .probe {
+            position: absolute;
+            width: 0;
+            visibility: hidden;
+        }
+
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+            font: 13px/1.4 ui-monospace, Consolas, monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+        <div class="shell-head">Верх каркаса (100svh)</div>
+        <div class="shell-body">
+            <pre id="out">Считаю…</pre>
+        </div>
+        <div class="shell-bottom">НИЗ КАРКАСА</div>
+    </div>
+
+    <div class="fixed-bottom">ФИКС-НИЗ</div>
+
+    <div class="probe" id="pvh" style="height: 100vh"></div>
+    <div class="probe" id="pdvh" style="height: 100dvh"></div>
+    <div class="probe" id="psvh" style="height: 100svh"></div>
+    <div class="probe" id="plvh" style="height: 100lvh"></div>
+
+    <script>
+        (() => {
+            const size = (id) => {
+                const el = document.getElementById(id);
+                const r = el.getBoundingClientRect();
+                return r.height ? Math.round(r.height * 100) / 100 : 'не поддерживается';
+            };
+            const viewport = window.visualViewport;
+            const lines = [
+                'ua: ' + navigator.userAgent,
+                'screen: ' + screen.width + 'x' + screen.height + ' dpr=' + devicePixelRatio,
+                'inner: ' + innerWidth + 'x' + innerHeight,
+                'client: ' + document.documentElement.clientWidth + 'x' + document.documentElement.clientHeight,
+                'visualViewport: ' + (viewport
+                    ? viewport.width + 'x' + Math.round(viewport.height * 100) / 100 +
+                      ' offsetTop=' + viewport.offsetTop + ' pageTop=' + viewport.pageTop + ' scale=' + viewport.scale
+                    : 'нет'),
+                '100vh: ' + size('pvh'),
+                '100dvh: ' + size('pdvh'),
+                '100svh: ' + size('psvh'),
+                '100lvh: ' + size('plvh'),
+                'scrollY: ' + window.scrollY,
+                'документ: ' + document.scrollingElement.scrollHeight + ' / ' + document.scrollingElement.clientHeight,
+                'standalone: ' + matchMedia('(display-mode: standalone)').matches,
+                'время: ' + new Date().toLocaleTimeString()
+            ];
+            document.getElementById('out').textContent = lines.join('\n');
+        })();
+    </script>
+</body>
+
+</html>
