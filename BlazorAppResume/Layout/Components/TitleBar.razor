@@ -25,7 +25,15 @@
 
         try
         {
-            await JSRuntime.InvokeVoidAsync("eval", $"window.focus(); navigator.clipboard.writeText('{homeUrl}');");
+            // navigator.clipboard существует только в защищённом контексте
+            // (https:// или localhost). На http:// копируем через временный textarea.
+            await JSRuntime.InvokeVoidAsync("eval",
+                $"(() => {{ const u = '{homeUrl}'; " +
+                "if (navigator.clipboard) { navigator.clipboard.writeText(u); } " +
+                "else { const t = document.createElement('textarea'); t.value = u; t.readOnly = true; " +
+                "t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); " +
+                "t.select(); const ok = document.execCommand('copy'); t.remove(); " +
+                "if (!ok) throw new Error('copy failed'); } })();");
 
             showToast = true;
 
