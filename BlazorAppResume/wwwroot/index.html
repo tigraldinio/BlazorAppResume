@@ -16,9 +16,24 @@
     <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
     <script type="importmap"></script>
+    <script>
+        // Видимая высота окна: 100vh на телефоне больше неё, пока показаны
+        // панели браузера, а visualViewport учитывает и панели, и клавиатуру.
+        (() => {
+            const viewport = window.visualViewport;
+            const apply = () => {
+                if (viewport && viewport.scale > 1) return;
+                const height = Math.min(viewport ? viewport.height : Infinity, window.innerHeight);
+                document.documentElement.style.setProperty('--app-height', `${Math.round(height)}px`);
+            };
+            apply();
+            viewport?.addEventListener('resize', apply);
+            window.addEventListener('resize', apply);
+        })();
+    </script>
 </head>
 
-<body class="d-flex flex-column min-vh-100">
+<body>
     <div id="app">
         <svg class="loading-progress">
             <circle r="40%" cx="50%" cy="50%" />

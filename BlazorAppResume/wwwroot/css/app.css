@@ -63,6 +63,30 @@
         content: var(--blazor-load-percentage-text, "Loading");
     }
 
+/* Каркас приложения занимает ровно видимую высоту окна. На телефоне 100vh —
+   это высота окна без учёта панелей браузера, поэтому нижняя панель листов
+   уезжала под адресную строку (Chrome) или оказывалась за ней (Firefox с
+   нижней строкой). 100dvh учитывает панели браузера, а --app-height
+   выставляет visualViewport для браузеров, которые dvh не пересчитывают.
+   Прокручивается только main, сама страница не скроллится. */
+body {
+    height: 100%;
+    height: 100dvh;
+    height: min(100dvh, var(--app-height, 100dvh));
+    overflow: hidden;
+}
+
+.app-shell {
+    height: 100dvh;
+    height: min(100dvh, var(--app-height, 100dvh));
+    min-height: 0;
+}
+
+/* Иначе содержимое листа не даст main сжаться и вытолкнет нижнюю панель. */
+.app-shell > main {
+    min-height: 0;
+}
+
 /* Ribbon: one row that scrolls horizontally on narrow windows. The scrollbar is
    visible so it is clear that the ribbon can be scrolled; the pane is made a bit
    taller on narrow screens to reserve room for it and keep the captions visible. */
