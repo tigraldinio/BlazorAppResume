@@ -1,4 +1,4 @@
-name: Build Blazor WASM and Create Beget Artifact
+name: Build Blazor WASM and Deploy to GitHub Pages
 
 on:
   push:
@@ -7,11 +7,19 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  PUBLISH_DIR: artifacts/github-pages
+
+# Одна публикация за раз: второй пуш не должен обогнать первый.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -27,44 +35,99 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      # Проектный сайт Pages живёт в подпапке /<repo>/ (личный сайт
+      # <owner>.github.io — в корне), поэтому <base href> в index.html
+      # и область service worker должны совпадать с этой подпапкой.
+      - name: Determine base path
+        id: base
+        run: |
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [[ "$repo" == *.github.io ]]; then
+            base="/"
+          else
+            base="/$repo/"
+          fi
+          echo "path=$base" >> "$GITHUB_OUTPUT"
+          echo "Base path: $base"
+
       - name: Publish Blazor WASM
         run: |
           dotnet publish BlazorAppResume/BlazorAppResume.csproj \
             -c Release \
-            -o artifacts/beget-site
+            -o "$PUBLISH_DIR"
 
-      # Beget works on Apache. The rewrite sends unknown paths to index.html
-      # so Blazor client-side routes such as /work_experience keep working
-      # after a page refresh. The MIME types are required for WebAssembly.
-      - name: Create .htaccess for Beget (Apache)
+      # GitHub Pages отдаёт сайт статикой, поэтому:
+      #  * <base href="/"> заменяем на подпапку проекта;
+      #  * .nojekyll нужен, иначе Jekyll выбрасывает _framework;
+      #  * 404.html — копия index.html, чтобы клиентские маршруты
+      #    (/work_experience, /feedback) работали после перезагрузки.
+      - name: Adapt publish output for GitHub Pages
         run: |
-          cat << 'EOF' > artifacts/beget-site/wwwroot/.htaccess
-          DirectoryIndex index.html
-          AddType application/wasm .wasm
-          AddType application/octet-stream .dat
+          site="$PUBLISH_DIR/wwwroot"
+          base='${{ steps.base.outputs.path }}'
 
-          RewriteEngine On
-          RewriteBase /
+          sed -i "s|<base href=\"/\" />|<base href=\"${base}\" />|" "$site/index.html"
+          grep -F "<base href=\"${base}\" />" "$site/index.html"
 
-          RewriteRule ^index\.html$ - [L]
-          RewriteCond %{REQUEST_FILENAME} !-f
-          RewriteCond %{REQUEST_FILENAME} !-d
-          RewriteRule . /index.html [L]
-          EOF
+          touch "$site/.nojekyll"
+          cp "$site/index.html" "$site/404.html"
+
+          # index.html правится уже после публикации, а service-worker-assets.js
+          # хранит его хеш. Без пересчёта установка service worker падает с
+          # "Failed to fetch", и offline-кэш молча не включается.
+          python3 - "$site" <<'PY'
+          import base64
+          import hashlib
+          import json
+          import pathlib
+          import sys
+
+          site = pathlib.Path(sys.argv[1])
+          digest = base64.b64encode(hashlib.sha256((site / "index.html").read_bytes()).digest()).decode()
+          manifest = site / "service-worker-assets.js"
+          prefix = "self.assetsManifest = "
+          data = json.loads(manifest.read_text(encoding="utf-8").removeprefix(prefix).rstrip().rstrip(";"))
+          for asset in data["assets"]:
+              if asset["url"] == "index.html":
+                  asset["hash"] = f"sha256-{digest}"
+          manifest.write_text(prefix + json.dumps(data, indent=2, ensure_ascii=False) + ";\n", encoding="utf-8")
+          PY
 
       - name: Verify publish output
         run: |
-          test -f artifacts/beget-site/wwwroot/index.html
-          test -f artifacts/beget-site/wwwroot/.htaccess
-          test -n "$(find artifacts/beget-site/wwwroot/_framework -maxdepth 1 -name '*.wasm' -print -quit)"
-          du -sh artifacts/beget-site/wwwroot
+          site="$PUBLISH_DIR/wwwroot"
+          test -f "$site/index.html"
+          test -f "$site/.nojekyll"
+          test -f "$site/404.html"
+          test -n "$(find "$site/_framework" -maxdepth 1 -name '*.wasm' -print -quit)"
+          du -sh "$site"
 
-      - name: Upload artifact for Beget
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ env.PUBLISH_DIR }}/wwwroot
+
+      # Резервная копия тех же файлов на случай переноса сайта на хостинг:
+      # скачивается со страницы запуска workflow.
+      - name: Upload site as a downloadable artifact
         uses: actions/upload-artifact@v4
         with:
-          name: blazor-wasm-beget-site
-          path: artifacts/beget-site/wwwroot/
+          name: blazor-wasm-site
+          path: ${{ env.PUBLISH_DIR }}/wwwroot/
           if-no-files-found: error
-          # .htaccess is a hidden file; upload-artifact skips hidden files by default.
+          # .nojekyll — скрытый файл, без этого флага он потеряется.
           include-hidden-files: true
           retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
